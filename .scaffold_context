@@ -1,0 +1,2852 @@
+# Scaffold Context — Generated File Contents
+
+These files are pre-generated. Do NOT Read them — their contents are below.
+EXCEPTION: DashboardOverview.tsx is NOT included here. You MUST Read it with the Read tool before Write.
+Your job: Analyze data (1-2 sentences), Read then Write DashboardOverview.tsx (once), build.
+index.css is pre-generated with the shared design system. Do NOT edit it.
+src/config/ai-features.ts is editable — set AI_PHOTO_SCAN['Entity'] = true to enable photo scan in dialogs.
+NEVER use Bash cat/echo/heredoc for file operations — always use Read/Write/Edit tools.
+
+Generated 54 scaffold files:
+  - src/App.tsx
+  - src/components/ErrorBoundary.tsx
+  - src/components/ErrorBus.tsx
+  - src/components/Layout.tsx
+  - src/components/PageShell.tsx
+  - src/components/TopBar.tsx
+  - src/components/ActionsBar.tsx
+  - src/pages/DashboardOverview.tsx
+  - src/components/ConfirmDialog.tsx
+  - src/components/ActionInputDialog.tsx
+  - src/components/StatCard.tsx
+  - src/components/IntentWizardShell.tsx
+  - src/components/EntitySelectStep.tsx
+  - src/components/BudgetTracker.tsx
+  - src/components/StatusBadge.tsx
+  - src/components/WorkflowPlaceholders.tsx
+  - src/index.css
+  - src/lib/ai.ts
+  - src/lib/actions-agent.ts
+  - src/context/ActionsContext.tsx
+  - src/components/ChatWidget.tsx
+  - src/components/VersionCheck.tsx
+  - src/config/ai-features.ts
+  - src/lib/formatters.ts
+  - src/hooks/useDashboardData.ts
+  - src/types/enriched.ts
+  - src/lib/enrich.ts
+  - src/pages/BilanzperiodePage.tsx
+  - src/components/dialogs/BilanzperiodeDialog.tsx
+  - src/components/dialogs/BilanzperiodeViewDialog.tsx
+  - src/pages/AktivaErfassungPage.tsx
+  - src/components/dialogs/AktivaErfassungDialog.tsx
+  - src/components/dialogs/AktivaErfassungViewDialog.tsx
+  - src/pages/PassivaErfassungPage.tsx
+  - src/components/dialogs/PassivaErfassungDialog.tsx
+  - src/components/dialogs/PassivaErfassungViewDialog.tsx
+  - src/pages/GuvErfassungPage.tsx
+  - src/components/dialogs/GuvErfassungDialog.tsx
+  - src/components/dialogs/GuvErfassungViewDialog.tsx
+  - src/pages/StrukturbilanzPage.tsx
+  - src/components/dialogs/StrukturbilanzDialog.tsx
+  - src/components/dialogs/StrukturbilanzViewDialog.tsx
+  - src/pages/AnalysekennzahlenPage.tsx
+  - src/components/dialogs/AnalysekennzahlenDialog.tsx
+  - src/components/dialogs/AnalysekennzahlenViewDialog.tsx
+  - src/pages/AdminPage.tsx
+  - src/components/dialogs/BulkEditDialog.tsx
+  - src/components/ShareFormLink.tsx
+  - src/pages/public/PublicForm_Bilanzperiode.tsx
+  - src/pages/public/PublicForm_AktivaErfassung.tsx
+  - src/pages/public/PublicForm_PassivaErfassung.tsx
+  - src/pages/public/PublicForm_GuvErfassung.tsx
+  - src/pages/public/PublicForm_Strukturbilanz.tsx
+  - src/pages/public/PublicForm_Analysekennzahlen.tsx
+
+## src/types/app.ts
+```
+// AUTOMATICALLY GENERATED TYPES - DO NOT EDIT
+
+export type LookupValue = { key: string; label: string };
+export type GeoLocation = { lat: number; long: number; info?: string };
+
+export interface Bilanzperiode {
+  record_id: string;
+  createdat: string;
+  updatedat: string | null;
+  fields: {
+    unternehmen?: string;
+    geschaeftsjahr?: number;
+    waehrung?: LookupValue;
+    bemerkung?: string;
+  };
+}
+
+export interface AktivaErfassung {
+  record_id: string;
+  createdat: string;
+  updatedat: string | null;
+  fields: {
+    periode_aktiva?: string; // applookup -> URL zu 'Bilanzperiode' Record
+    ausstehende_einlagen?: number;
+    ingangsetzungsaufwand?: number;
+    konzessionen_schutzrechte?: number;
+    geschaefts_firmenwert?: number;
+    aktivierte_entwicklungskosten?: number;
+    summe_immat_av?: number;
+    grundstuecke_bauten?: number;
+    technische_anlagen?: number;
+    betriebs_geschaeftsausstattung?: number;
+    geleistete_anzahlungen_av?: number;
+    summe_sachanlagen?: number;
+    anteile_verbundene_unternehmen_av?: number;
+    ausleihungen_verbundene_av?: number;
+    beteiligungen?: number;
+    ausleihungen_beteiligungsverh?: number;
+    wertpapiere_av?: number;
+    sonstige_ausleihungen?: number;
+    summe_finanzanlagen?: number;
+    summe_anlagevermoegen?: number;
+    roh_hilfs_betriebsstoffe?: number;
+    unfertige_erzeugnisse?: number;
+    fertige_erzeugnisse?: number;
+    geleistete_anzahlungen_uv?: number;
+    summe_vorraete?: number;
+    forderungen_ll?: number;
+    forderungen_verbundene?: number;
+    forderungen_beteiligungsverh?: number;
+    eingeforderte_einlagen?: number;
+    sonstige_vermoegensgegenstaende?: number;
+    summe_forderungen?: number;
+    anteile_verbundene_uv?: number;
+    eigene_anteile?: number;
+    sonstige_wertpapiere_uv?: number;
+    summe_wertpapiere_uv?: number;
+    kassenbestand?: number;
+    bundesbankguthaben?: number;
+    guthaben_kreditinstitute?: number;
+    schecks?: number;
+    summe_liquide_mittel?: number;
+    aktive_latente_steuern?: number;
+    summe_umlaufvermoegen?: number;
+    disagio?: number;
+    andere_rap_aktiva?: number;
+    nicht_gedeckter_fehlbetrag?: number;
+    summe_aktiva?: number;
+  };
+}
+
+export interface PassivaErfassung {
+  record_id: string;
+  createdat: string;
+  updatedat: string | null;
+  fields: {
+    periode_passiva?: string; // applookup -> URL zu 'Bilanzperiode' Record
+    gezeichnetes_kapital?: number;
+    kapitalruecklage?: number;
+    gesetzliche_ruecklage?: number;
+    ruecklage_eigene_anteile?: number;
+    satzungsmaessige_ruecklagen?: number;
+    andere_gewinnruecklagen?: number;
+    summe_gewinnruecklagen?: number;
+    ausgleichsposten_waehrung?: number;
+    anteile_anderer_gesellschafter?: number;
+    bilanzgewinn_verlust?: number;
+    summe_eigenkapital?: number;
+    sonderposten_ruecklageanteil?: number;
+    rueckst_pensionen?: number;
+    steuerrueckstellungen?: number;
+    rueckst_latente_steuern?: number;
+    sonstige_rueckstellungen?: number;
+    summe_rueckstellungen?: number;
+    anleihen?: number;
+    verbindl_kreditinstitute?: number;
+    erhaltene_anzahlungen?: number;
+    verbindl_ll?: number;
+    verbindl_wechsel?: number;
+    verbindl_verbundene?: number;
+    verbindl_beteiligungsverh?: number;
+    sonstige_verbindlichkeiten?: number;
+    verbindl_steuern?: number;
+    verbindl_soziale_sicherheit?: number;
+    summe_verbindlichkeiten?: number;
+    rap_passiva?: number;
+    summe_passiva?: number;
+  };
+}
+
+export interface GuvErfassung {
+  record_id: string;
+  createdat: string;
+  updatedat: string | null;
+  fields: {
+    periode_guv?: string; // applookup -> URL zu 'Bilanzperiode' Record
+    umsatzerloese?: number;
+    bestandsveraenderung?: number;
+    aktivierte_eigenleistung?: number;
+    sonstige_betriebl_ertraege?: number;
+    gesamtleistung?: number;
+    materialaufwand_gesamt?: number;
+    materialaufwand_roh?: number;
+    materialaufwand_leistungen?: number;
+    rohertrag?: number;
+    personalaufwand_gesamt?: number;
+    loehne_gehaelter?: number;
+    soziale_abgaben?: number;
+    abschreibungen_gesamt?: number;
+    abschreibungen_av?: number;
+    abschreibungen_uv?: number;
+    sonstige_betriebl_aufwendungen?: number;
+    bereinigtes_betriebsergebnis?: number;
+    ertraege_beteiligungen?: number;
+    ertraege_wertpapiere_av?: number;
+    sonstige_zinsen_ertraege?: number;
+    zinsen_aufwendungen?: number;
+    abschreibungen_finanzanlagen?: number;
+    ergebnis_gewoehnl_geschaeft?: number;
+    ausserordentl_ertraege?: number;
+    ausserordentl_aufwendungen?: number;
+    ausserordentl_ergebnis?: number;
+    steuern_einkommen_ertrag?: number;
+    sonstige_steuern?: number;
+    jahresueberschuss?: number;
+  };
+}
+
+export interface Strukturbilanz {
+  record_id: string;
+  createdat: string;
+  updatedat: string | null;
+  fields: {
+    sachanlagen_struktur?: number;
+    finanzanlagevermoegen?: number;
+    forderungen_langfristig?: number;
+    stille_reserven_av?: number;
+    vorraete_struktur?: number;
+    forderungen_kurzfristig?: number;
+    wertpapiere_uv_struktur?: number;
+    liquide_mittel_struktur?: number;
+    aktive_rap_struktur?: number;
+    stille_reserven_uv?: number;
+    summe_aktiva_struktur?: number;
+    bilanziertes_ek?: number;
+    kuerzung_ausstehende_einlagen?: number;
+    kuerzung_ueberbewertung?: number;
+    kuerzung_ingangsetzung?: number;
+    kuerzung_firmenwert?: number;
+    kuerzung_latente_steuern?: number;
+    kuerzung_disagio?: number;
+    kuerzung_pensionsrueckst?: number;
+    kuerzung_ausschuettung?: number;
+    kuerzung_eigene_anteile?: number;
+    erhoehung_stille_reserven_av?: number;
+    erhoehung_stille_reserven_uv?: number;
+    erhoehung_sonderposten_50?: number;
+    bereinigtes_ek?: number;
+    pensionsrueckstellungen_lfk?: number;
+    verbindl_ueber_5_jahre?: number;
+    unterlassene_pensionsrueckst?: number;
+    summe_lfk?: number;
+    sonderposten_50_mfk?: number;
+    verbindl_1_5_jahre?: number;
+    summe_mfk?: number;
+    steuern_sonstige_rueckst_kfk?: number;
+    verbindl_unter_1_jahr?: number;
+    ausschuettung_jahresueberschuss?: number;
+    passive_rap_struktur?: number;
+    summe_kfk?: number;
+    summe_passiva_struktur?: number;
+    periode_struktur?: string; // applookup -> URL zu 'Bilanzperiode' Record
+    immat_anlagevermoegen?: number;
+  };
+}
+
+export interface Analysekennzahlen {
+  record_id: string;
+  createdat: string;
+  updatedat: string | null;
+  fields: {
+    periode_kennzahlen?: string; // applookup -> URL zu 'Bilanzperiode' Record
+    anlagevermoegensintensitaet?: number;
+    umlaufvermoegensintensitaet?: number;
+    vermoegensstruktur?: number;
+    intensitaet_av_vorraete?: number;
+    vorratsquote_rhb?: number;
+    vorratsquote_erzeugnisse?: number;
+    umschlaghaeufigkeit_gesamtkapital?: number;
+    bindungsdauer_gesamtkapital?: number;
+    reichweite_erzeugnisse?: number;
+    umschlagshaeufigkeit_rhb?: number;
+    lagerdauer_rhb?: number;
+    umschlagshaeufigkeit_erzeugnisse?: number;
+    debitorenumschlag?: number;
+    kundenziel?: number;
+    eigenkapitalquote?: number;
+    fremdkapitalquote?: number;
+    verschuldungsgrad?: number;
+    kreditorenumschlag?: number;
+    lieferantenziel?: number;
+    goldene_bilanzregel_ies?: number;
+    goldene_bilanzregel_iws?: number;
+    anlagedeckungsgrad_3?: number;
+    deckungsgrad_geb_vermoegen?: number;
+    liquiditaet_1_grad?: number;
+    liquiditaet_2_grad?: number;
+    liquiditaet_3_grad?: number;
+    working_capital?: number;
+    jahresueberschuss_cf?: number;
+    abschreibungen_cf?: number;
+    zuschreibungen_cf?: number;
+    veraenderung_pensionsrueckst?: number;
+    veraenderung_langfr_rueckst?: number;
+    veraenderung_sonderposten?: number;
+    nicht_zahlungswirksame_ertraege?: number;
+    nicht_zahlungswirksame_aufwend?: number;
+    cashflow?: number;
+    cashflow_umsatzrate?: number;
+    dynamischer_verschuldungsgrad?: number;
+    eigenkapitalrentabilitaet?: number;
+    gesamtkapitalrentabilitaet?: number;
+    umsatzrentabilitaet?: number;
+    cashflow_ek_rentabilitaet?: number;
+    cashflow_umsatzrentabilitaet?: number;
+    personalintensitaet?: number;
+    materialintensitaet?: number;
+  };
+}
+
+export const APP_IDS = {
+  BILANZPERIODE: '69e7741abc6634530ab40884',
+  AKTIVA_ERFASSUNG: '69e7742195fa2bf906cd98ff',
+  PASSIVA_ERFASSUNG: '69e77423c06e73b413bcceac',
+  GUV_ERFASSUNG: '69e77424b57c66901cc34883',
+  STRUKTURBILANZ: '69e7742503fdf6b370f134b6',
+  ANALYSEKENNZAHLEN: '69e7742781081252bbac205e',
+} as const;
+
+
+export const LOOKUP_OPTIONS: Record<string, Record<string, {key: string, label: string}[]>> = {
+  'bilanzperiode': {
+    waehrung: [{ key: "eur", label: "Euro (€)" }, { key: "dm", label: "Deutsche Mark (DM)" }, { key: "usd", label: "US-Dollar ($)" }],
+  },
+};
+
+export const FIELD_TYPES: Record<string, Record<string, string>> = {
+  'bilanzperiode': {
+    'unternehmen': 'string/text',
+    'geschaeftsjahr': 'number',
+    'waehrung': 'lookup/select',
+    'bemerkung': 'string/textarea',
+  },
+  'aktiva_erfassung': {
+    'periode_aktiva': 'applookup/select',
+    'ausstehende_einlagen': 'number',
+    'ingangsetzungsaufwand': 'number',
+    'konzessionen_schutzrechte': 'number',
+    'geschaefts_firmenwert': 'number',
+    'aktivierte_entwicklungskosten': 'number',
+    'summe_immat_av': 'number',
+    'grundstuecke_bauten': 'number',
+    'technische_anlagen': 'number',
+    'betriebs_geschaeftsausstattung': 'number',
+    'geleistete_anzahlungen_av': 'number',
+    'summe_sachanlagen': 'number',
+    'anteile_verbundene_unternehmen_av': 'number',
+    'ausleihungen_verbundene_av': 'number',
+    'beteiligungen': 'number',
+    'ausleihungen_beteiligungsverh': 'number',
+    'wertpapiere_av': 'number',
+    'sonstige_ausleihungen': 'number',
+    'summe_finanzanlagen': 'number',
+    'summe_anlagevermoegen': 'number',
+    'roh_hilfs_betriebsstoffe': 'number',
+    'unfertige_erzeugnisse': 'number',
+    'fertige_erzeugnisse': 'number',
+    'geleistete_anzahlungen_uv': 'number',
+    'summe_vorraete': 'number',
+    'forderungen_ll': 'number',
+    'forderungen_verbundene': 'number',
+    'forderungen_beteiligungsverh': 'number',
+    'eingeforderte_einlagen': 'number',
+    'sonstige_vermoegensgegenstaende': 'number',
+    'summe_forderungen': 'number',
+    'anteile_verbundene_uv': 'number',
+    'eigene_anteile': 'number',
+    'sonstige_wertpapiere_uv': 'number',
+    'summe_wertpapiere_uv': 'number',
+    'kassenbestand': 'number',
+    'bundesbankguthaben': 'number',
+    'guthaben_kreditinstitute': 'number',
+    'schecks': 'number',
+    'summe_liquide_mittel': 'number',
+    'aktive_latente_steuern': 'number',
+    'summe_umlaufvermoegen': 'number',
+    'disagio': 'number',
+    'andere_rap_aktiva': 'number',
+    'nicht_gedeckter_fehlbetrag': 'number',
+    'summe_aktiva': 'number',
+  },
+  'passiva_erfassung': {
+    'periode_passiva': 'applookup/select',
+    'gezeichnetes_kapital': 'number',
+    'kapitalruecklage': 'number',
+    'gesetzliche_ruecklage': 'number',
+    'ruecklage_eigene_anteile': 'number',
+    'satzungsmaessige_ruecklagen': 'number',
+    'andere_gewinnruecklagen': 'number',
+    'summe_gewinnruecklagen': 'number',
+    'ausgleichsposten_waehrung': 'number',
+    'anteile_anderer_gesellschafter': 'number',
+    'bilanzgewinn_verlust': 'number',
+    'summe_eigenkapital': 'number',
+    'sonderposten_ruecklageanteil': 'number',
+    'rueckst_pensionen': 'number',
+    'steuerrueckstellungen': 'number',
+    'rueckst_latente_steuern': 'number',
+    'sonstige_rueckstellungen': 'number',
+    'summe_rueckstellungen': 'number',
+    'anleihen': 'number',
+    'verbindl_kreditinstitute': 'number',
+    'erhaltene_anzahlungen': 'number',
+    'verbindl_ll': 'number',
+    'verbindl_wechsel': 'number',
+    'verbindl_verbundene': 'number',
+    'verbindl_beteiligungsverh': 'number',
+    'sonstige_verbindlichkeiten': 'number',
+    'verbindl_steuern': 'number',
+    'verbindl_soziale_sicherheit': 'number',
+    'summe_verbindlichkeiten': 'number',
+    'rap_passiva': 'number',
+    'summe_passiva': 'number',
+  },
+  'guv_erfassung': {
+    'periode_guv': 'applookup/select',
+    'umsatzerloese': 'number',
+    'bestandsveraenderung': 'number',
+    'aktivierte_eigenleistung': 'number',
+    'sonstige_betriebl_ertraege': 'number',
+    'gesamtleistung': 'number',
+    'materialaufwand_gesamt': 'number',
+    'materialaufwand_roh': 'number',
+    'materialaufwand_leistungen': 'number',
+    'rohertrag': 'number',
+    'personalaufwand_gesamt': 'number',
+    'loehne_gehaelter': 'number',
+    'soziale_abgaben': 'number',
+    'abschreibungen_gesamt': 'number',
+    'abschreibungen_av': 'number',
+    'abschreibungen_uv': 'number',
+    'sonstige_betriebl_aufwendungen': 'number',
+    'bereinigtes_betriebsergebnis': 'number',
+    'ertraege_beteiligungen': 'number',
+    'ertraege_wertpapiere_av': 'number',
+    'sonstige_zinsen_ertraege': 'number',
+    'zinsen_aufwendungen': 'number',
+    'abschreibungen_finanzanlagen': 'number',
+    'ergebnis_gewoehnl_geschaeft': 'number',
+    'ausserordentl_ertraege': 'number',
+    'ausserordentl_aufwendungen': 'number',
+    'ausserordentl_ergebnis': 'number',
+    'steuern_einkommen_ertrag': 'number',
+    'sonstige_steuern': 'number',
+    'jahresueberschuss': 'number',
+  },
+  'strukturbilanz': {
+    'sachanlagen_struktur': 'number',
+    'finanzanlagevermoegen': 'number',
+    'forderungen_langfristig': 'number',
+    'stille_reserven_av': 'number',
+    'vorraete_struktur': 'number',
+    'forderungen_kurzfristig': 'number',
+    'wertpapiere_uv_struktur': 'number',
+    'liquide_mittel_struktur': 'number',
+    'aktive_rap_struktur': 'number',
+    'stille_reserven_uv': 'number',
+    'summe_aktiva_struktur': 'number',
+    'bilanziertes_ek': 'number',
+    'kuerzung_ausstehende_einlagen': 'number',
+    'kuerzung_ueberbewertung': 'number',
+    'kuerzung_ingangsetzung': 'number',
+    'kuerzung_firmenwert': 'number',
+    'kuerzung_latente_steuern': 'number',
+    'kuerzung_disagio': 'number',
+    'kuerzung_pensionsrueckst': 'number',
+    'kuerzung_ausschuettung': 'number',
+    'kuerzung_eigene_anteile': 'number',
+    'erhoehung_stille_reserven_av': 'number',
+    'erhoehung_stille_reserven_uv': 'number',
+    'erhoehung_sonderposten_50': 'number',
+    'bereinigtes_ek': 'number',
+    'pensionsrueckstellungen_lfk': 'number',
+    'verbindl_ueber_5_jahre': 'number',
+    'unterlassene_pensionsrueckst': 'number',
+    'summe_lfk': 'number',
+    'sonderposten_50_mfk': 'number',
+    'verbindl_1_5_jahre': 'number',
+    'summe_mfk': 'number',
+    'steuern_sonstige_rueckst_kfk': 'number',
+    'verbindl_unter_1_jahr': 'number',
+    'ausschuettung_jahresueberschuss': 'number',
+    'passive_rap_struktur': 'number',
+    'summe_kfk': 'number',
+    'summe_passiva_struktur': 'number',
+    'periode_struktur': 'applookup/select',
+    'immat_anlagevermoegen': 'number',
+  },
+  'analysekennzahlen': {
+    'periode_kennzahlen': 'applookup/select',
+    'anlagevermoegensintensitaet': 'number',
+    'umlaufvermoegensintensitaet': 'number',
+    'vermoegensstruktur': 'number',
+    'intensitaet_av_vorraete': 'number',
+    'vorratsquote_rhb': 'number',
+    'vorratsquote_erzeugnisse': 'number',
+    'umschlaghaeufigkeit_gesamtkapital': 'number',
+    'bindungsdauer_gesamtkapital': 'number',
+    'reichweite_erzeugnisse': 'number',
+    'umschlagshaeufigkeit_rhb': 'number',
+    'lagerdauer_rhb': 'number',
+    'umschlagshaeufigkeit_erzeugnisse': 'number',
+    'debitorenumschlag': 'number',
+    'kundenziel': 'number',
+    'eigenkapitalquote': 'number',
+    'fremdkapitalquote': 'number',
+    'verschuldungsgrad': 'number',
+    'kreditorenumschlag': 'number',
+    'lieferantenziel': 'number',
+    'goldene_bilanzregel_ies': 'number',
+    'goldene_bilanzregel_iws': 'number',
+    'anlagedeckungsgrad_3': 'number',
+    'deckungsgrad_geb_vermoegen': 'number',
+    'liquiditaet_1_grad': 'number',
+    'liquiditaet_2_grad': 'number',
+    'liquiditaet_3_grad': 'number',
+    'working_capital': 'number',
+    'jahresueberschuss_cf': 'number',
+    'abschreibungen_cf': 'number',
+    'zuschreibungen_cf': 'number',
+    'veraenderung_pensionsrueckst': 'number',
+    'veraenderung_langfr_rueckst': 'number',
+    'veraenderung_sonderposten': 'number',
+    'nicht_zahlungswirksame_ertraege': 'number',
+    'nicht_zahlungswirksame_aufwend': 'number',
+    'cashflow': 'number',
+    'cashflow_umsatzrate': 'number',
+    'dynamischer_verschuldungsgrad': 'number',
+    'eigenkapitalrentabilitaet': 'number',
+    'gesamtkapitalrentabilitaet': 'number',
+    'umsatzrentabilitaet': 'number',
+    'cashflow_ek_rentabilitaet': 'number',
+    'cashflow_umsatzrentabilitaet': 'number',
+    'personalintensitaet': 'number',
+    'materialintensitaet': 'number',
+  },
+};
+
+type StripLookup<T> = {
+  [K in keyof T]: T[K] extends LookupValue | undefined ? string | LookupValue | undefined
+    : T[K] extends LookupValue[] | undefined ? string[] | LookupValue[] | undefined
+    : T[K];
+};
+
+// Helper Types for creating new records (lookup fields as plain strings for API)
+export type CreateBilanzperiode = StripLookup<Bilanzperiode['fields']>;
+export type CreateAktivaErfassung = StripLookup<AktivaErfassung['fields']>;
+export type CreatePassivaErfassung = StripLookup<PassivaErfassung['fields']>;
+export type CreateGuvErfassung = StripLookup<GuvErfassung['fields']>;
+export type CreateStrukturbilanz = StripLookup<Strukturbilanz['fields']>;
+export type CreateAnalysekennzahlen = StripLookup<Analysekennzahlen['fields']>;
+```
+
+## src/services/livingAppsService.ts
+```
+// AUTOMATICALLY GENERATED SERVICE
+import { APP_IDS, LOOKUP_OPTIONS, FIELD_TYPES } from '@/types/app';
+import type { Bilanzperiode, AktivaErfassung, PassivaErfassung, GuvErfassung, Strukturbilanz, Analysekennzahlen, CreateBilanzperiode, CreateAktivaErfassung, CreatePassivaErfassung, CreateGuvErfassung, CreateStrukturbilanz, CreateAnalysekennzahlen } from '@/types/app';
+
+// Base Configuration
+const API_BASE_URL = 'https://my.living-apps.de/rest';
+
+// --- HELPER FUNCTIONS ---
+export function extractRecordId(url: unknown): string | null {
+  if (!url) return null;
+  if (typeof url !== 'string') return null;
+  const match = url.match(/([a-f0-9]{24})$/i);
+  return match ? match[1] : null;
+}
+
+export function createRecordUrl(appId: string, recordId: string): string {
+  return `https://my.living-apps.de/rest/apps/${appId}/records/${recordId}`;
+}
+
+export class LivingAppsApiError extends Error {
+  status: number;
+  type?: string;
+  control_identifier?: string;
+  control_type?: string;
+  field_type?: string;
+  detail?: string;
+  constructor(message: string, status: number, raw?: Record<string, unknown>) {
+    super(message);
+    this.name = 'LivingAppsApiError';
+    this.status = status;
+    if (raw) {
+      this.type = typeof raw.type === 'string' ? raw.type : undefined;
+      this.control_identifier = typeof raw.control_identifier === 'string' ? raw.control_identifier : undefined;
+      this.control_type = typeof raw.control_type === 'string' ? raw.control_type : undefined;
+      this.field_type = typeof raw.field_type === 'string' ? raw.field_type : undefined;
+      this.detail = typeof raw.detail === 'string' ? raw.detail : undefined;
+    }
+  }
+}
+
+async function parseErrorBody(response: Response): Promise<{ message: string; raw?: Record<string, unknown> }> {
+  const text = await response.text();
+  if (!text) return { message: `HTTP ${response.status}` };
+  try {
+    const raw = JSON.parse(text);
+    if (raw && typeof raw === 'object') {
+      const obj = raw as Record<string, unknown>;
+      const message = typeof obj.detail === 'string' ? obj.detail
+        : typeof obj.title === 'string' ? obj.title
+        : text;
+      return { message, raw: obj };
+    }
+  } catch { /* fall through to text */ }
+  return { message: text };
+}
+
+export interface CallApiOptions {
+  /** Skip errorbus dispatch for expected failures (e.g. optional-param 404s). */
+  silent?: boolean;
+}
+
+async function callApi(method: string, endpoint: string, data?: any, options?: CallApiOptions) {
+  const silent = options?.silent === true;
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}${endpoint}`, {
+      method,
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',  // Nutze Session Cookies für Auth
+      body: data ? JSON.stringify(data) : undefined
+    });
+  } catch (netErr) {
+    const message = netErr instanceof Error ? netErr.message : String(netErr);
+    if (!silent) {
+      window.dispatchEvent(new CustomEvent('errorbus:emit', { detail: {
+        source: 'network', message, status: 0,
+      } }));
+    }
+    throw netErr;
+  }
+  if (!response.ok) {
+    if (response.status === 401 || response.status === 403) window.dispatchEvent(new Event('auth-error'));
+    const { message, raw } = await parseErrorBody(response);
+    const err = new LivingAppsApiError(message, response.status, raw);
+    if (!silent) {
+      window.dispatchEvent(new CustomEvent('errorbus:emit', { detail: {
+        source: 'api',
+        status: err.status,
+        type: err.type,
+        control_identifier: err.control_identifier,
+        control_type: err.control_type,
+        field_type: err.field_type,
+        detail: err.detail,
+        message: err.message,
+      } }));
+    }
+    throw err;
+  }
+  // DELETE returns often empty body or simple status
+  if (method === 'DELETE') return true;
+  return response.json();
+}
+
+/** Upload a file to LivingApps. Returns the file URL for use in record fields. */
+export async function uploadFile(file: File | Blob, filename?: string): Promise<string> {
+  const formData = new FormData();
+  formData.append('file', file, filename ?? (file instanceof File ? file.name : 'upload'));
+  const res = await fetch(`${API_BASE_URL}/files`, {
+    method: 'POST',
+    credentials: 'include',
+    body: formData,
+  });
+  if (!res.ok) {
+    if (res.status === 401 || res.status === 403) window.dispatchEvent(new Event('auth-error'));
+    throw new Error(`File upload failed: ${res.status}`);
+  }
+  const data = await res.json();
+  return data.url;
+}
+
+function enrichLookupFields<T extends { fields: Record<string, unknown> }>(
+  records: T[], entityKey: string
+): T[] {
+  const opts = LOOKUP_OPTIONS[entityKey];
+  if (!opts) return records;
+  return records.map(r => {
+    const fields = { ...r.fields };
+    for (const [fieldKey, options] of Object.entries(opts)) {
+      const val = fields[fieldKey];
+      if (typeof val === 'string') {
+        const m = options.find(o => o.key === val);
+        fields[fieldKey] = m ?? { key: val, label: val };
+      } else if (Array.isArray(val)) {
+        fields[fieldKey] = val.map(v => {
+          if (typeof v === 'string') {
+            const m = options.find(o => o.key === v);
+            return m ?? { key: v, label: v };
+          }
+          return v;
+        });
+      }
+    }
+    return { ...r, fields } as T;
+  });
+}
+
+/** Normalize fields for API writes: strip lookup objects to keys, fix date formats. */
+export function cleanFieldsForApi(
+  fields: Record<string, unknown>,
+  entityKey: string
+): Record<string, unknown> {
+  const clean: Record<string, unknown> = { ...fields };
+  for (const [k, v] of Object.entries(clean)) {
+    if (v && typeof v === 'object' && !Array.isArray(v) && 'key' in v) clean[k] = (v as any).key;
+    if (Array.isArray(v)) clean[k] = v.map((item: any) => item && typeof item === 'object' && 'key' in item ? item.key : item);
+  }
+  const types = FIELD_TYPES[entityKey];
+  if (types) {
+    for (const [k, ft] of Object.entries(types)) {
+      if (!(k in clean)) continue;
+      const val = clean[k];
+      // applookup fields: undefined → null (clear single reference)
+      if ((ft === 'applookup/select' || ft === 'applookup/choice') && val === undefined) { clean[k] = null; continue; }
+      // multipleapplookup fields: undefined/null → [] (clear multi reference)
+      if ((ft === 'multipleapplookup/select' || ft === 'multipleapplookup/choice') && (val === undefined || val === null)) { clean[k] = []; continue; }
+      // lookup fields: undefined → null (clear single lookup)
+      if ((ft.startsWith('lookup/')) && val === undefined) { clean[k] = null; continue; }
+      // multiplelookup fields: undefined/null → [] (clear multi lookup)
+      if ((ft.startsWith('multiplelookup/')) && (val === undefined || val === null)) { clean[k] = []; continue; }
+      if (typeof val !== 'string' || !val) continue;
+      if (ft === 'date/datetimeminute') clean[k] = val.slice(0, 16);
+      else if (ft === 'date/date') clean[k] = val.slice(0, 10);
+    }
+  }
+  return clean;
+}
+
+let _cachedUserProfile: Record<string, unknown> | null = null;
+
+export async function getUserProfile(): Promise<Record<string, unknown>> {
+  if (_cachedUserProfile) return _cachedUserProfile;
+  const raw = await callApi('GET', '/user');
+  const skip = new Set(['id', 'image', 'lang', 'gender', 'title', 'fax', 'menus', 'initials']);
+  const data: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(raw)) {
+    if (v != null && !skip.has(k)) data[k] = v;
+  }
+  _cachedUserProfile = data;
+  return data;
+}
+
+export interface HeaderProfile {
+  firstname: string;
+  surname: string;
+  email: string;
+  image: string | null;
+  company: string | null;
+}
+
+let _cachedHeaderProfile: HeaderProfile | null = null;
+
+export async function getHeaderProfile(): Promise<HeaderProfile> {
+  if (_cachedHeaderProfile) return _cachedHeaderProfile;
+  const raw = await callApi('GET', '/user');
+  _cachedHeaderProfile = {
+    firstname: raw.firstname ?? '',
+    surname: raw.surname ?? '',
+    email: raw.email ?? '',
+    image: raw.image ?? null,
+    company: raw.company ?? null,
+  };
+  return _cachedHeaderProfile;
+}
+
+export interface AppGroupInfo {
+  id: string;
+  name: string;
+  image: string | null;
+  createdat: string;
+  /** Resolved link: /objects/{id}/ if the dashboard exists, otherwise /gateway/apps/{firstAppId}?template=list_page */
+  href: string;
+}
+
+let _cachedAppGroups: AppGroupInfo[] | null = null;
+
+export async function getAppGroups(): Promise<AppGroupInfo[]> {
+  if (_cachedAppGroups) return _cachedAppGroups;
+  const raw = await callApi('GET', '/appgroups?with=apps');
+  const groups: AppGroupInfo[] = Object.values(raw)
+    .map((g: any) => {
+      const firstAppId = Object.keys(g.apps ?? {})[0] ?? g.id;
+      return {
+        id: g.id,
+        name: g.name,
+        image: g.image ?? null,
+        createdat: g.createdat ?? '',
+        href: `/gateway/apps/${firstAppId}?template=list_page`,
+        _firstAppId: firstAppId,
+      };
+    })
+    .sort((a, b) => b.createdat.localeCompare(a.createdat));
+
+  // Check which appgroups have a deployed dashboard via app params
+  const paramChecks = await Promise.allSettled(
+    groups.map(g => callApi('GET', `/apps/${(g as any)._firstAppId}/params/la_page_header_additional_url`, undefined, { silent: true }))
+  );
+  paramChecks.forEach((result, i) => {
+    if (result.status !== 'fulfilled' || !result.value) return;
+    const url = result.value.value;
+    if (typeof url === 'string' && url.length > 0) {
+      try { groups[i].href = new URL(url).pathname; } catch { groups[i].href = url; }
+    }
+  });
+
+  // Clean up internal helper property
+  groups.forEach(g => delete (g as any)._firstAppId);
+
+  _cachedAppGroups = groups;
+  return _cachedAppGroups;
+}
+
+export class LivingAppsService {
+  // --- BILANZPERIODE ---
+  static async getBilanzperiode(): Promise<Bilanzperiode[]> {
+    const data = await callApi('GET', `/apps/${APP_IDS.BILANZPERIODE}/records`);
+    const records = Object.entries(data).map(([id, rec]: [string, any]) => ({
+      record_id: id, ...rec
+    })) as Bilanzperiode[];
+    return enrichLookupFields(records, 'bilanzperiode');
+  }
+  static async getBilanzperiodeEntry(id: string): Promise<Bilanzperiode | undefined> {
+    const data = await callApi('GET', `/apps/${APP_IDS.BILANZPERIODE}/records/${id}`);
+    const record = { record_id: data.id, ...data } as Bilanzperiode;
+    return enrichLookupFields([record], 'bilanzperiode')[0];
+  }
+  static async createBilanzperiodeEntry(fields: CreateBilanzperiode) {
+    return callApi('POST', `/apps/${APP_IDS.BILANZPERIODE}/records`, { fields: cleanFieldsForApi(fields as any, 'bilanzperiode') });
+  }
+  static async updateBilanzperiodeEntry(id: string, fields: Partial<CreateBilanzperiode>) {
+    return callApi('PATCH', `/apps/${APP_IDS.BILANZPERIODE}/records/${id}`, { fields: cleanFieldsForApi(fields as any, 'bilanzperiode') });
+  }
+  static async deleteBilanzperiodeEntry(id: string) {
+    return callApi('DELETE', `/apps/${APP_IDS.BILANZPERIODE}/records/${id}`);
+  }
+
+  // --- AKTIVA_ERFASSUNG ---
+  static async getAktivaErfassung(): Promise<AktivaErfassung[]> {
+    const data = await callApi('GET', `/apps/${APP_IDS.AKTIVA_ERFASSUNG}/records`);
+    const records = Object.entries(data).map(([id, rec]: [string, any]) => ({
+      record_id: id, ...rec
+    })) as AktivaErfassung[];
+    return enrichLookupFields(records, 'aktiva_erfassung');
+  }
+  static async getAktivaErfassungEntry(id: string): Promise<AktivaErfassung | undefined> {
+    const data = await callApi('GET', `/apps/${APP_IDS.AKTIVA_ERFASSUNG}/records/${id}`);
+    const record = { record_id: data.id, ...data } as AktivaErfassung;
+    return enrichLookupFields([record], 'aktiva_erfassung')[0];
+  }
+  static async createAktivaErfassungEntry(fields: CreateAktivaErfassung) {
+    return callApi('POST', `/apps/${APP_IDS.AKTIVA_ERFASSUNG}/records`, { fields: cleanFieldsForApi(fields as any, 'aktiva_erfassung') });
+  }
+  static async updateAktivaErfassungEntry(id: string, fields: Partial<CreateAktivaErfassung>) {
+    return callApi('PATCH', `/apps/${APP_IDS.AKTIVA_ERFASSUNG}/records/${id}`, { fields: cleanFieldsForApi(fields as any, 'aktiva_erfassung') });
+  }
+  static async deleteAktivaErfassungEntry(id: string) {
+    return callApi('DELETE', `/apps/${APP_IDS.AKTIVA_ERFASSUNG}/records/${id}`);
+  }
+
+  // --- PASSIVA_ERFASSUNG ---
+  static async getPassivaErfassung(): Promise<PassivaErfassung[]> {
+    const data = await callApi('GET', `/apps/${APP_IDS.PASSIVA_ERFASSUNG}/records`);
+    const records = Object.entries(data).map(([id, rec]: [string, any]) => ({
+      record_id: id, ...rec
+    })) as PassivaErfassung[];
+    return enrichLookupFields(records, 'passiva_erfassung');
+  }
+  static async getPassivaErfassungEntry(id: string): Promise<PassivaErfassung | undefined> {
+    const data = await callApi('GET', `/apps/${APP_IDS.PASSIVA_ERFASSUNG}/records/${id}`);
+    const record = { record_id: data.id, ...data } as PassivaErfassung;
+    return enrichLookupFields([record], 'passiva_erfassung')[0];
+  }
+  static async createPassivaErfassungEntry(fields: CreatePassivaErfassung) {
+    return callApi('POST', `/apps/${APP_IDS.PASSIVA_ERFASSUNG}/records`, { fields: cleanFieldsForApi(fields as any, 'passiva_erfassung') });
+  }
+  static async updatePassivaErfassungEntry(id: string, fields: Partial<CreatePassivaErfassung>) {
+    return callApi('PATCH', `/apps/${APP_IDS.PASSIVA_ERFASSUNG}/records/${id}`, { fields: cleanFieldsForApi(fields as any, 'passiva_erfassung') });
+  }
+  static async deletePassivaErfassungEntry(id: string) {
+    return callApi('DELETE', `/apps/${APP_IDS.PASSIVA_ERFASSUNG}/records/${id}`);
+  }
+
+  // --- GUV_ERFASSUNG ---
+  static async getGuvErfassung(): Promise<GuvErfassung[]> {
+    const data = await callApi('GET', `/apps/${APP_IDS.GUV_ERFASSUNG}/records`);
+    const records = Object.entries(data).map(([id, rec]: [string, any]) => ({
+      record_id: id, ...rec
+    })) as GuvErfassung[];
+    return enrichLookupFields(records, 'guv_erfassung');
+  }
+  static async getGuvErfassungEntry(id: string): Promise<GuvErfassung | undefined> {
+    const data = await callApi('GET', `/apps/${APP_IDS.GUV_ERFASSUNG}/records/${id}`);
+    const record = { record_id: data.id, ...data } as GuvErfassung;
+    return enrichLookupFields([record], 'guv_erfassung')[0];
+  }
+  static async createGuvErfassungEntry(fields: CreateGuvErfassung) {
+    return callApi('POST', `/apps/${APP_IDS.GUV_ERFASSUNG}/records`, { fields: cleanFieldsForApi(fields as any, 'guv_erfassung') });
+  }
+  static async updateGuvErfassungEntry(id: string, fields: Partial<CreateGuvErfassung>) {
+    return callApi('PATCH', `/apps/${APP_IDS.GUV_ERFASSUNG}/records/${id}`, { fields: cleanFieldsForApi(fields as any, 'guv_erfassung') });
+  }
+  static async deleteGuvErfassungEntry(id: string) {
+    return callApi('DELETE', `/apps/${APP_IDS.GUV_ERFASSUNG}/records/${id}`);
+  }
+
+  // --- STRUKTURBILANZ ---
+  static async getStrukturbilanz(): Promise<Strukturbilanz[]> {
+    const data = await callApi('GET', `/apps/${APP_IDS.STRUKTURBILANZ}/records`);
+    const records = Object.entries(data).map(([id, rec]: [string, any]) => ({
+      record_id: id, ...rec
+    })) as Strukturbilanz[];
+    return enrichLookupFields(records, 'strukturbilanz');
+  }
+  static async getStrukturbilanzEntry(id: string): Promise<Strukturbilanz | undefined> {
+    const data = await callApi('GET', `/apps/${APP_IDS.STRUKTURBILANZ}/records/${id}`);
+    const record = { record_id: data.id, ...data } as Strukturbilanz;
+    return enrichLookupFields([record], 'strukturbilanz')[0];
+  }
+  static async createStrukturbilanzEntry(fields: CreateStrukturbilanz) {
+    return callApi('POST', `/apps/${APP_IDS.STRUKTURBILANZ}/records`, { fields: cleanFieldsForApi(fields as any, 'strukturbilanz') });
+  }
+  static async updateStrukturbilanzEntry(id: string, fields: Partial<CreateStrukturbilanz>) {
+    return callApi('PATCH', `/apps/${APP_IDS.STRUKTURBILANZ}/records/${id}`, { fields: cleanFieldsForApi(fields as any, 'strukturbilanz') });
+  }
+  static async deleteStrukturbilanzEntry(id: string) {
+    return callApi('DELETE', `/apps/${APP_IDS.STRUKTURBILANZ}/records/${id}`);
+  }
+
+  // --- ANALYSEKENNZAHLEN ---
+  static async getAnalysekennzahlen(): Promise<Analysekennzahlen[]> {
+    const data = await callApi('GET', `/apps/${APP_IDS.ANALYSEKENNZAHLEN}/records`);
+    const records = Object.entries(data).map(([id, rec]: [string, any]) => ({
+      record_id: id, ...rec
+    })) as Analysekennzahlen[];
+    return enrichLookupFields(records, 'analysekennzahlen');
+  }
+  static async getAnalysekennzahlenEntry(id: string): Promise<Analysekennzahlen | undefined> {
+    const data = await callApi('GET', `/apps/${APP_IDS.ANALYSEKENNZAHLEN}/records/${id}`);
+    const record = { record_id: data.id, ...data } as Analysekennzahlen;
+    return enrichLookupFields([record], 'analysekennzahlen')[0];
+  }
+  static async createAnalysekennzahlenEntry(fields: CreateAnalysekennzahlen) {
+    return callApi('POST', `/apps/${APP_IDS.ANALYSEKENNZAHLEN}/records`, { fields: cleanFieldsForApi(fields as any, 'analysekennzahlen') });
+  }
+  static async updateAnalysekennzahlenEntry(id: string, fields: Partial<CreateAnalysekennzahlen>) {
+    return callApi('PATCH', `/apps/${APP_IDS.ANALYSEKENNZAHLEN}/records/${id}`, { fields: cleanFieldsForApi(fields as any, 'analysekennzahlen') });
+  }
+  static async deleteAnalysekennzahlenEntry(id: string) {
+    return callApi('DELETE', `/apps/${APP_IDS.ANALYSEKENNZAHLEN}/records/${id}`);
+  }
+
+}
+```
+
+## src/App.tsx
+```
+import { HashRouter, Routes, Route } from 'react-router-dom';
+import { ActionsProvider } from '@/context/ActionsContext';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { ErrorBusProvider } from '@/components/ErrorBus';
+import { Layout } from '@/components/Layout';
+import DashboardOverview from '@/pages/DashboardOverview';
+import AdminPage from '@/pages/AdminPage';
+import BilanzperiodePage from '@/pages/BilanzperiodePage';
+import AktivaErfassungPage from '@/pages/AktivaErfassungPage';
+import PassivaErfassungPage from '@/pages/PassivaErfassungPage';
+import GuvErfassungPage from '@/pages/GuvErfassungPage';
+import StrukturbilanzPage from '@/pages/StrukturbilanzPage';
+import AnalysekennzahlenPage from '@/pages/AnalysekennzahlenPage';
+import PublicFormBilanzperiode from '@/pages/public/PublicForm_Bilanzperiode';
+import PublicFormAktivaErfassung from '@/pages/public/PublicForm_AktivaErfassung';
+import PublicFormPassivaErfassung from '@/pages/public/PublicForm_PassivaErfassung';
+import PublicFormGuvErfassung from '@/pages/public/PublicForm_GuvErfassung';
+import PublicFormStrukturbilanz from '@/pages/public/PublicForm_Strukturbilanz';
+import PublicFormAnalysekennzahlen from '@/pages/public/PublicForm_Analysekennzahlen';
+// <custom:imports>
+// </custom:imports>
+
+export default function App() {
+  return (
+    <ErrorBoundary>
+      <ErrorBusProvider>
+        <HashRouter>
+          <ActionsProvider>
+            <Routes>
+              <Route path="public/69e7741abc6634530ab40884" element={<PublicFormBilanzperiode />} />
+              <Route path="public/69e7742195fa2bf906cd98ff" element={<PublicFormAktivaErfassung />} />
+              <Route path="public/69e77423c06e73b413bcceac" element={<PublicFormPassivaErfassung />} />
+              <Route path="public/69e77424b57c66901cc34883" element={<PublicFormGuvErfassung />} />
+              <Route path="public/69e7742503fdf6b370f134b6" element={<PublicFormStrukturbilanz />} />
+              <Route path="public/69e7742781081252bbac205e" element={<PublicFormAnalysekennzahlen />} />
+              <Route element={<Layout />}>
+                <Route index element={<DashboardOverview />} />
+                <Route path="bilanzperiode" element={<BilanzperiodePage />} />
+                <Route path="aktiva-erfassung" element={<AktivaErfassungPage />} />
+                <Route path="passiva-erfassung" element={<PassivaErfassungPage />} />
+                <Route path="guv-erfassung" element={<GuvErfassungPage />} />
+                <Route path="strukturbilanz" element={<StrukturbilanzPage />} />
+                <Route path="analysekennzahlen" element={<AnalysekennzahlenPage />} />
+                <Route path="admin" element={<AdminPage />} />
+                {/* <custom:routes> */}
+                {/* </custom:routes> */}
+              </Route>
+            </Routes>
+          </ActionsProvider>
+        </HashRouter>
+      </ErrorBusProvider>
+    </ErrorBoundary>
+  );
+}
+
+```
+
+## src/components/Layout.tsx
+```
+import { Outlet } from 'react-router-dom';
+import { IconAlertCircle, IconArrowBackUp, IconMenu2 } from '@tabler/icons-react';
+import { useState, useEffect } from 'react';
+import ChatWidget from '@/components/ChatWidget';
+import { ActionInputDialog } from '@/components/ActionInputDialog';
+import { TopBar } from '@/components/TopBar';
+import ActionsBar from '@/components/ActionsBar';
+import { useActions } from '@/context/ActionsContext';
+import { Button } from '@/components/ui/button';
+import { VersionCheck } from '@/components/VersionCheck';
+
+const APP_TITLE = 'Bilanzanalyse';
+
+const IS_EMBED = new URLSearchParams(window.location.search).has('embed') || window.navigator.userAgent.startsWith('LivingAppsMobile');
+
+export function Layout() {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { inputFormAction, inputFormOptions, submitActionInputs, cancelInputForm } = useActions();
+  const [authError, setAuthError] = useState(false);
+  useEffect(() => { document.title = APP_TITLE; }, []);
+  useEffect(() => {
+    const handler = () => setAuthError(true);
+    window.addEventListener('auth-error', handler);
+    return () => window.removeEventListener('auth-error', handler);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-background">
+      {!IS_EMBED && (
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm" style={{ height: 'var(--topbar-h)' }}>
+        <div className="flex items-center justify-between h-full px-4 lg:px-8">
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              className="lg:hidden p-2 rounded-lg hover:bg-accent transition-colors"
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+            >
+              <IconMenu2 size={18} />
+            </button>
+            <svg className="hidden lg:block w-9 h-9 shrink-0" viewBox="0 0 57 57" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18.6162 33.9164L20.4429 36.4084C20.4429 36.4084 13.4064 39.5929 9.85984 41.6434C7.73514 42.8719 6.93751 43.762 7.68335 44.356C8.00045 44.6086 18.7719 52.7814 19.1375 53.0247C23.2398 55.7549 15.79 45.2036 15.79 45.2036C15.79 45.2036 26.3397 41.899 28.5944 39.281C30.8491 36.6629 28.9112 33.9164 28.9112 33.9164C28.9112 33.9164 33.0253 35.5016 33.1876 39.281C33.289 41.6444 30.466 46.5779 28.9632 50.3787C28.063 52.6557 27.6349 53.4537 28.5898 53.4582C28.9958 53.4601 43.3581 53.5103 43.7947 53.4582C46.5726 53.1267 36.1923 50.3787 36.1923 50.3787C36.1923 50.3787 40.934 43.8566 42.0571 39.7543C42.7914 37.072 40.4732 33.4431 40.4732 33.4431C40.4732 33.4431 50.6098 36.1253 51.4017 35.4942C52.1937 34.8631 49.026 26.6585 49.026 26.6585C49.026 26.6585 57 22.8756 57 21.4556C57 20.0356 49.171 16.4028 49.171 16.4028C49.171 16.4028 49.8179 9.14493 48.3924 8.35603C46.967 7.56713 36.672 11.996 36.672 11.996C36.672 11.996 31.7464 3.51825 28.8955 3.51825C26.0446 3.51825 20.5168 11.996 20.5168 11.996C20.5168 11.996 11.3306 7.25157 10.0635 7.88269C8.79641 8.51381 8.47964 16.4028 8.47964 16.4028C8.47964 16.4028 0 20.1818 0 21.6019C0 23.0219 8.9548 26.6585 8.9548 26.6585C8.9548 26.6585 6.10388 35.0209 7.21257 35.4942C8.32126 35.9676 18.6162 33.9164 18.6162 33.9164Z" fill="#FF5C00"/>
+              <path d="M39.2754 22.6432C39.2754 24.6087 35.038 28.5398 28.6918 28.5398C22.3457 28.5398 18.1083 24.7599 18.1083 22.6432C18.1083 20.5265 22.3457 16.2931 28.6918 16.2931C35.038 16.2931 39.2754 20.6777 39.2754 22.6432Z" fill="white"/>
+              <path d="M31.4755 16.5827C32.7516 16.8524 33.9029 17.2929 34.9052 17.8249C36.2586 18.8904 37.1287 20.5421 37.1288 22.3981C37.1288 24.6151 35.8885 26.5416 34.0643 27.5241C33.4073 27.7869 32.6982 28.0121 31.9413 28.1823C31.7334 28.2048 31.5223 28.2174 31.3085 28.2174C28.0946 28.2172 25.4891 25.612 25.4891 22.3981C25.4892 21.683 25.6183 20.9978 25.8544 20.3649C26.2591 20.989 26.9614 21.4029 27.7606 21.403C29.0148 21.4028 30.0311 20.3857 30.0311 19.1315C30.0311 18.2656 29.5467 17.5126 28.8339 17.1295C29.5848 16.7762 30.4236 16.5788 31.3085 16.5788C31.3643 16.5788 31.42 16.5811 31.4755 16.5827Z" fill="black"/>
+            </svg>
+            <span className="font-semibold text-sm truncate">{APP_TITLE}</span>
+          </div>
+          <TopBar />
+        </div>
+      </header>
+      )}
+
+      {!IS_EMBED && sidebarOpen && (
+        <div
+          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-30 lg:hidden"
+          style={{ top: 'var(--topbar-h)' }}
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
+      {!IS_EMBED && (
+      <aside
+        className={`
+          fixed left-0 z-40 w-72 bg-sidebar border-r border-sidebar-border overflow-hidden
+          transform transition-transform duration-200 ease-in-out
+          ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}
+          lg:translate-x-0
+        `}
+        style={{ top: 'var(--topbar-h)', height: 'calc(100vh - var(--topbar-h))' }}
+      >
+        <div className="flex flex-col h-full">
+        <nav className="px-3 pt-4 space-y-0.5">
+          <a
+            href="/gateway/apps/69e7741abc6634530ab40884?template=list_page"
+            className="flex items-center gap-2 px-4 py-2 rounded-2xl text-base transition-colors min-w-0 text-sidebar-foreground font-normal hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground"
+          >
+            <IconArrowBackUp size={16} className="shrink-0" />
+            <span className="truncate">Zurück</span>
+          </a>
+        </nav>
+
+        <div className="mt-auto px-3 pb-4">
+          <div className="border-t border-sidebar-border pt-3">
+            <VersionCheck />
+          </div>
+        </div>
+        </div>
+      </aside>
+      )}
+
+      <div className={IS_EMBED ? "" : "lg:pl-72"} style={IS_EMBED ? undefined : { paddingTop: 'var(--topbar-h)' }}>
+        <main className={`max-w-screen-2xl ${IS_EMBED ? "p-2 lg:p-4" : "p-6 lg:p-8"}`}>
+          {!IS_EMBED && !authError && <ActionsBar />}
+          {authError ? (
+            <div className="flex flex-col items-center justify-center py-24 gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-destructive/10 flex items-center justify-center">
+                <IconAlertCircle size={22} className="text-destructive" />
+              </div>
+              <div className="text-center">
+                <h3 className="font-semibold text-foreground mb-1">Du bist nicht angemeldet.</h3>
+              </div>
+              <Button variant="outline" size="sm" onClick={() => {
+                window.location.href = `${window.location.origin}/login.htm?cugCoUrl=${encodeURIComponent(window.location.href)}`;
+              }}>Anmelden</Button>
+            </div>
+          ) : (
+            <Outlet />
+          )}
+        </main>
+      </div>
+
+      {!IS_EMBED && <ChatWidget />}
+
+      {inputFormAction && inputFormAction.metadata?.input_schema && (
+        <ActionInputDialog
+          action={inputFormAction}
+          schema={inputFormAction.metadata.input_schema}
+          options={inputFormOptions}
+          onSubmit={(inputs, files) => submitActionInputs(inputFormAction, inputs, files)}
+          onCancel={cancelInputForm}
+        />
+      )}
+    </div>
+  );
+}
+
+```
+
+## src/hooks/useDashboardData.ts
+```
+import { useState, useEffect, useMemo, useCallback } from 'react';
+import type { Bilanzperiode, AktivaErfassung, PassivaErfassung, GuvErfassung, Strukturbilanz, Analysekennzahlen } from '@/types/app';
+import { LivingAppsService } from '@/services/livingAppsService';
+
+export function useDashboardData() {
+  const [bilanzperiode, setBilanzperiode] = useState<Bilanzperiode[]>([]);
+  const [aktivaErfassung, setAktivaErfassung] = useState<AktivaErfassung[]>([]);
+  const [passivaErfassung, setPassivaErfassung] = useState<PassivaErfassung[]>([]);
+  const [guvErfassung, setGuvErfassung] = useState<GuvErfassung[]>([]);
+  const [strukturbilanz, setStrukturbilanz] = useState<Strukturbilanz[]>([]);
+  const [analysekennzahlen, setAnalysekennzahlen] = useState<Analysekennzahlen[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<Error | null>(null);
+
+  const fetchAll = useCallback(async () => {
+    setError(null);
+    try {
+      const [bilanzperiodeData, aktivaErfassungData, passivaErfassungData, guvErfassungData, strukturbilanzData, analysekennzahlenData] = await Promise.all([
+        LivingAppsService.getBilanzperiode(),
+        LivingAppsService.getAktivaErfassung(),
+        LivingAppsService.getPassivaErfassung(),
+        LivingAppsService.getGuvErfassung(),
+        LivingAppsService.getStrukturbilanz(),
+        LivingAppsService.getAnalysekennzahlen(),
+      ]);
+      setBilanzperiode(bilanzperiodeData);
+      setAktivaErfassung(aktivaErfassungData);
+      setPassivaErfassung(passivaErfassungData);
+      setGuvErfassung(guvErfassungData);
+      setStrukturbilanz(strukturbilanzData);
+      setAnalysekennzahlen(analysekennzahlenData);
+    } catch (err) {
+      setError(err instanceof Error ? err : new Error('Fehler beim Laden der Daten'));
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { fetchAll(); }, [fetchAll]);
+
+  // Silent background refresh (no loading state change → no flicker)
+  useEffect(() => {
+    async function silentRefresh() {
+      try {
+        const [bilanzperiodeData, aktivaErfassungData, passivaErfassungData, guvErfassungData, strukturbilanzData, analysekennzahlenData] = await Promise.all([
+          LivingAppsService.getBilanzperiode(),
+          LivingAppsService.getAktivaErfassung(),
+          LivingAppsService.getPassivaErfassung(),
+          LivingAppsService.getGuvErfassung(),
+          LivingAppsService.getStrukturbilanz(),
+          LivingAppsService.getAnalysekennzahlen(),
+        ]);
+        setBilanzperiode(bilanzperiodeData);
+        setAktivaErfassung(aktivaErfassungData);
+        setPassivaErfassung(passivaErfassungData);
+        setGuvErfassung(guvErfassungData);
+        setStrukturbilanz(strukturbilanzData);
+        setAnalysekennzahlen(analysekennzahlenData);
+      } catch {
+        // silently ignore — stale data is better than no data
+      }
+    }
+    function handleRefresh() { void silentRefresh(); }
+    window.addEventListener('dashboard-refresh', handleRefresh);
+    return () => window.removeEventListener('dashboard-refresh', handleRefresh);
+  }, []);
+
+  const bilanzperiodeMap = useMemo(() => {
+    const m = new Map<string, Bilanzperiode>();
+    bilanzperiode.forEach(r => m.set(r.record_id, r));
+    return m;
+  }, [bilanzperiode]);
+
+  return { bilanzperiode, setBilanzperiode, aktivaErfassung, setAktivaErfassung, passivaErfassung, setPassivaErfassung, guvErfassung, setGuvErfassung, strukturbilanz, setStrukturbilanz, analysekennzahlen, setAnalysekennzahlen, loading, error, fetchAll, bilanzperiodeMap };
+}
+```
+
+## src/types/enriched.ts
+```
+import type { AktivaErfassung, Analysekennzahlen, GuvErfassung, PassivaErfassung, Strukturbilanz } from './app';
+
+export type EnrichedAktivaErfassung = AktivaErfassung & {
+  periode_aktivaName: string;
+};
+
+export type EnrichedPassivaErfassung = PassivaErfassung & {
+  periode_passivaName: string;
+};
+
+export type EnrichedGuvErfassung = GuvErfassung & {
+  periode_guvName: string;
+};
+
+export type EnrichedStrukturbilanz = Strukturbilanz & {
+  periode_strukturName: string;
+};
+
+export type EnrichedAnalysekennzahlen = Analysekennzahlen & {
+  periode_kennzahlenName: string;
+};
+
+```
+
+## src/lib/enrich.ts
+```
+import type { EnrichedAktivaErfassung, EnrichedAnalysekennzahlen, EnrichedGuvErfassung, EnrichedPassivaErfassung, EnrichedStrukturbilanz } from '@/types/enriched';
+import type { AktivaErfassung, Analysekennzahlen, Bilanzperiode, GuvErfassung, PassivaErfassung, Strukturbilanz } from '@/types/app';
+import { extractRecordId } from '@/services/livingAppsService';
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function resolveDisplay(url: unknown, map: Map<string, any>, ...fields: string[]): string {
+  if (!url) return '';
+  const id = extractRecordId(url);
+  if (!id) return '';
+  const r = map.get(id);
+  if (!r) return '';
+  return fields.map(f => String(r.fields[f] ?? '')).join(' ').trim();
+}
+
+interface AktivaErfassungMaps {
+  bilanzperiodeMap: Map<string, Bilanzperiode>;
+}
+
+export function enrichAktivaErfassung(
+  aktivaErfassung: AktivaErfassung[],
+  maps: AktivaErfassungMaps
+): EnrichedAktivaErfassung[] {
+  return aktivaErfassung.map(r => ({
+    ...r,
+    periode_aktivaName: resolveDisplay(r.fields.periode_aktiva, maps.bilanzperiodeMap, 'unternehmen'),
+  }));
+}
+
+interface PassivaErfassungMaps {
+  bilanzperiodeMap: Map<string, Bilanzperiode>;
+}
+
+export function enrichPassivaErfassung(
+  passivaErfassung: PassivaErfassung[],
+  maps: PassivaErfassungMaps
+): EnrichedPassivaErfassung[] {
+  return passivaErfassung.map(r => ({
+    ...r,
+    periode_passivaName: resolveDisplay(r.fields.periode_passiva, maps.bilanzperiodeMap, 'unternehmen'),
+  }));
+}
+
+interface GuvErfassungMaps {
+  bilanzperiodeMap: Map<string, Bilanzperiode>;
+}
+
+export function enrichGuvErfassung(
+  guvErfassung: GuvErfassung[],
+  maps: GuvErfassungMaps
+): EnrichedGuvErfassung[] {
+  return guvErfassung.map(r => ({
+    ...r,
+    periode_guvName: resolveDisplay(r.fields.periode_guv, maps.bilanzperiodeMap, 'unternehmen'),
+  }));
+}
+
+interface StrukturbilanzMaps {
+  bilanzperiodeMap: Map<string, Bilanzperiode>;
+}
+
+export function enrichStrukturbilanz(
+  strukturbilanz: Strukturbilanz[],
+  maps: StrukturbilanzMaps
+): EnrichedStrukturbilanz[] {
+  return strukturbilanz.map(r => ({
+    ...r,
+    periode_strukturName: resolveDisplay(r.fields.periode_struktur, maps.bilanzperiodeMap, 'unternehmen'),
+  }));
+}
+
+interface AnalysekennzahlenMaps {
+  bilanzperiodeMap: Map<string, Bilanzperiode>;
+}
+
+export function enrichAnalysekennzahlen(
+  analysekennzahlen: Analysekennzahlen[],
+  maps: AnalysekennzahlenMaps
+): EnrichedAnalysekennzahlen[] {
+  return analysekennzahlen.map(r => ({
+    ...r,
+    periode_kennzahlenName: resolveDisplay(r.fields.periode_kennzahlen, maps.bilanzperiodeMap, 'unternehmen'),
+  }));
+}
+
+```
+
+## src/lib/formatters.ts
+```
+import { format, parseISO } from 'date-fns';
+import { de } from 'date-fns/locale';
+
+export function formatDate(s: string | undefined) {
+  if (!s) return '—';
+  try { return format(parseISO(s), 'dd.MM.yyyy', { locale: de }); } catch { return s; }
+}
+
+export function formatCurrency(v: number | undefined) {
+  if (v == null) return '—';
+  return new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(v);
+}
+
+/** Extract display label from lookup/select or lookup/radio API response */
+export function displayLookup(val: unknown, options?: {key: string, label: string}[]): string {
+  if (val == null) return '—';
+  if (typeof val === 'object' && val !== null && 'label' in val) return String((val as Record<string, unknown>).label);
+  if (options && typeof val === 'string') { const m = options.find(o => o.key === val); if (m) return m.label; }
+  return String(val);
+}
+
+/** Extract labels from multiplelookup/checkbox API response */
+export function displayMultiLookup(val: unknown, options?: {key: string, label: string}[]): string {
+  if (val == null) return '—';
+  if (Array.isArray(val)) return val.map(v => {
+    if (typeof v === 'object' && v !== null && 'label' in v) return String((v as Record<string, unknown>).label);
+    if (options && typeof v === 'string') { const m = options.find(o => o.key === v); if (m) return m.label; }
+    return String(v);
+  }).join(', ') || '—';
+  return displayLookup(val, options);
+}
+
+/** Extract key from lookup value (handles both {key,label} objects and plain strings) */
+export function lookupKey(val: unknown): string | undefined {
+  if (val == null) return undefined;
+  if (typeof val === 'object' && val !== null && 'key' in val) return String((val as Record<string, unknown>).key);
+  if (typeof val === 'string') return val;
+  return undefined;
+}
+
+/** Extract keys from multiplelookup value */
+export function lookupKeys(val: unknown): string[] {
+  if (!Array.isArray(val)) return [];
+  return val.map(v => typeof v === 'object' && v !== null && 'key' in v ? String((v as Record<string, unknown>).key) : String(v));
+}
+```
+
+## src/lib/ai.ts
+```
+const AI_ENDPOINT = "https://my.living-apps.de/litellm/v1/chat/completions";
+const AI_MODEL = "default";
+
+export type ChatMessage = {
+  role: "system" | "user" | "assistant";
+  content: string | Array<{ type: string; [key: string]: unknown }>;
+};
+
+type CompletionOptions = {
+  temperature?: number;
+  max_tokens?: number;
+  top_p?: number;
+  stop?: string[];
+  response_format?: { type: string };
+};
+
+export async function chatCompletion(
+  messages: ChatMessage[],
+  options: CompletionOptions = {}
+): Promise<string> {
+  const res = await fetch(AI_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ model: AI_MODEL, messages, ...options }),
+  });
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error(`AI API ${res.status}: ${body}`);
+  }
+  const data = await res.json();
+  return data.choices[0].message.content;
+}
+
+export async function safeJsonCompletion<T = unknown>(
+  messages: ChatMessage[],
+  options: CompletionOptions = {}
+): Promise<T> {
+  const raw = await chatCompletion(messages, options);
+  const match = raw.match(/\{[\s\S]*\}|\[[\s\S]*\]/);
+  if (!match) throw new Error(`Expected JSON but got: ${raw.slice(0, 200)}`);
+  return JSON.parse(match[0]);
+}
+
+export async function withRetry<T>(fn: () => Promise<T>, maxAttempts = 3): Promise<T> {
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return await fn();
+    } catch (err) {
+      if (attempt === maxAttempts) throw err;
+      await new Promise((r) => setTimeout(r, 1000 * attempt));
+    }
+  }
+  throw new Error("unreachable");
+}
+
+// --- File encoding helpers ---
+
+const VISION_SUPPORTED_TYPES = new Set(["image/png", "image/jpeg", "image/webp", "image/gif"]);
+
+function needsImageConversion(file: File): boolean {
+  if (VISION_SUPPORTED_TYPES.has(file.type)) return false;
+  if (file.type.startsWith("image/")) return true;
+  const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
+  return ext === "heic" || ext === "heif";
+}
+
+function canvasConvertToJpeg(file: File): Promise<File> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) { URL.revokeObjectURL(url); reject(new Error("Canvas not supported")); return; }
+      ctx.drawImage(img, 0, 0);
+      URL.revokeObjectURL(url);
+      canvas.toBlob(
+        (blob) => {
+          if (!blob) { reject(new Error("Image conversion failed")); return; }
+          const name = file.name.replace(/\.[^.]+$/, ".jpg");
+          resolve(new File([blob], name, { type: "image/jpeg" }));
+        },
+        "image/jpeg",
+        0.92,
+      );
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("Browser cannot decode this image natively"));
+    };
+    img.src = url;
+  });
+}
+
+let heicToLoaded: Promise<void> | null = null;
+
+function loadHeicTo(): Promise<void> {
+  if (heicToLoaded) return heicToLoaded;
+  heicToLoaded = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "https://my.living-apps.de/npm/heic-to/dist/iife/heic-to.js";
+    s.onload = () => resolve();
+    s.onerror = () => {
+      heicToLoaded = null;
+      reject(new Error("Failed to load HEIC converter"));
+    };
+    document.head.appendChild(s);
+  });
+  return heicToLoaded;
+}
+
+async function heicFallbackConvert(file: File): Promise<File> {
+  await loadHeicTo();
+  const HT = (window as any).HeicTo;
+  if (!HT) throw new Error("HEIC converter not available");
+  const blob: Blob = await HT({
+    blob: file,
+    type: "image/jpeg",
+    quality: 0.92,
+  });
+  const name = file.name.replace(/\.[^.]+$/, ".jpg");
+  return new File([blob], name, { type: "image/jpeg" });
+}
+
+async function convertToJpeg(file: File): Promise<File> {
+  try {
+    return await canvasConvertToJpeg(file);
+  } catch {
+    return await heicFallbackConvert(file);
+  }
+}
+
+function readExifFromJpeg(buf: ArrayBuffer): DataView | null {
+  const view = new DataView(buf);
+  if (view.getUint16(0) !== 0xFFD8) return null;
+  let offset = 2;
+  while (offset < view.byteLength - 4) {
+    const marker = view.getUint16(offset);
+    if (marker === 0xFFE1) {
+      const len = view.getUint16(offset + 2);
+      const exifStart = offset + 4;
+      if (exifStart + 6 <= buf.byteLength
+          && view.getUint32(exifStart) === 0x45786966
+          && view.getUint16(exifStart + 4) === 0x0000) {
+        return new DataView(buf, exifStart + 6, len - 8);
+      }
+    }
+    if ((marker & 0xFF00) !== 0xFF00) break;
+    offset += 2 + view.getUint16(offset + 2);
+  }
+  return null;
+}
+
+function readExifFromHeic(buf: ArrayBuffer): DataView | null {
+  const view = new DataView(buf);
+  for (let s = 0; s < view.byteLength - 14; s++) {
+    if (view.getUint32(s) === 0x45786966 && view.getUint16(s + 4) === 0x0000) {
+      const t = s + 6;
+      const bo = view.getUint16(t);
+      if ((bo === 0x4949 || bo === 0x4D4D) && view.getUint16(t + 2, bo === 0x4949) === 42) {
+        return new DataView(buf, t);
+      }
+    }
+  }
+  return null;
+}
+
+function parseExifMeta(tiff: DataView): {
+  gps: { latitude: number; longitude: number } | null;
+  dateTime: string | null;
+} | null {
+  const len = tiff.byteLength;
+  if (len < 8) return null;
+  const le = tiff.getUint16(0) === 0x4949;
+  const g16 = (o: number) => o + 2 <= len ? tiff.getUint16(o, le) : 0;
+  const g32 = (o: number) => o + 4 <= len ? tiff.getUint32(o, le) : 0;
+  const rational = (o: number) => { const n = g32(o), d = g32(o + 4); return d ? n / d : 0; };
+  const ascii = (o: number, n: number) => {
+    let s = "";
+    for (let i = 0; i < n - 1 && o + i < len; i++) s += String.fromCharCode(tiff.getUint8(o + i));
+    return s;
+  };
+
+  const ifdOffset = g32(4);
+  if (!ifdOffset || ifdOffset + 2 > len) return null;
+  const count = g16(ifdOffset);
+  if (ifdOffset + 2 + count * 12 > len) return null;
+
+  let gpsOffset = 0, exifIfdOffset = 0, ifd0DateTime = "";
+  for (let i = 0; i < count; i++) {
+    const entry = ifdOffset + 2 + i * 12;
+    const tag = g16(entry);
+    if (tag === 0x8825) gpsOffset = g32(entry + 8);
+    if (tag === 0x8769) exifIfdOffset = g32(entry + 8);
+    if (tag === 0x0132) {
+      const cnt = g32(entry + 4);
+      const off = g32(entry + 8);
+      if (cnt >= 19 && off + cnt <= len) ifd0DateTime = ascii(off, cnt);
+    }
+  }
+
+  let dateTime: string | null = null;
+  if (exifIfdOffset && exifIfdOffset + 2 <= len) {
+    const exifCount = g16(exifIfdOffset);
+    if (exifIfdOffset + 2 + exifCount * 12 <= len) {
+      for (let i = 0; i < exifCount; i++) {
+        const entry = exifIfdOffset + 2 + i * 12;
+        if (g16(entry) === 0x9003) {
+          const cnt = g32(entry + 4);
+          const off = g32(entry + 8);
+          if (cnt >= 19 && off + cnt <= len) dateTime = ascii(off, cnt);
+          break;
+        }
+      }
+    }
+  }
+  if (!dateTime && ifd0DateTime) dateTime = ifd0DateTime;
+
+  let gps: { latitude: number; longitude: number } | null = null;
+  if (gpsOffset && gpsOffset + 2 <= len) {
+    const gpsCount = g16(gpsOffset);
+    if (gpsOffset + 2 + gpsCount * 12 <= len) {
+      let latRef = "", lngRef = "";
+      let latOff = 0, lngOff = 0;
+      for (let i = 0; i < gpsCount; i++) {
+        const entry = gpsOffset + 2 + i * 12;
+        const tag = g16(entry);
+        if (tag === 1) latRef = String.fromCharCode(tiff.getUint8(entry + 8));
+        if (tag === 2) latOff = g32(entry + 8);
+        if (tag === 3) lngRef = String.fromCharCode(tiff.getUint8(entry + 8));
+        if (tag === 4) lngOff = g32(entry + 8);
+      }
+      if (latOff && lngOff && latOff + 24 <= len && lngOff + 24 <= len) {
+        const toDec = (off: number) => rational(off) + rational(off + 8) / 60 + rational(off + 16) / 3600;
+        let latitude = toDec(latOff);
+        let longitude = toDec(lngOff);
+        if (latRef === "S") latitude = -latitude;
+        if (lngRef === "W") longitude = -longitude;
+        gps = { latitude, longitude };
+      }
+    }
+  }
+
+  if (!gps && !dateTime) return null;
+  return { gps, dateTime };
+}
+
+export async function extractPhotoMeta(file: File): Promise<{
+  gps: { latitude: number; longitude: number } | null;
+  dateTime: string | null;
+} | null> {
+  try {
+    const buf = await file.arrayBuffer();
+    const tiff = readExifFromJpeg(buf) ?? readExifFromHeic(buf);
+    if (!tiff) return null;
+    return parseExifMeta(tiff);
+  } catch {
+    return null;
+  }
+}
+
+export async function reverseGeocode(lat: number, lng: number): Promise<string> {
+  try {
+    const res = await fetch(
+      `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=${navigator.language}`
+    );
+    const data = await res.json();
+    return data.display_name ?? "";
+  } catch {
+    return "";
+  }
+}
+
+export async function fileToDataUri(file: File): Promise<string> {
+  let f = file;
+  if (needsImageConversion(f)) {
+    f = await convertToJpeg(f);
+  }
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = () => reject(new Error("Failed to read file"));
+    reader.readAsDataURL(f);
+  });
+}
+
+export async function urlToDataUri(url: string): Promise<string> {
+  const res = await fetch(url);
+  const blob = await res.blob();
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = () => reject(new Error("Failed to encode file"));
+    reader.readAsDataURL(blob);
+  });
+}
+
+/** Convert a data URI back to a Blob (for file uploads) */
+export function dataUriToBlob(dataUri: string): Blob {
+  const [header, base64] = dataUri.split(',');
+  const mime = header.match(/:(.*?);/)?.[1] ?? 'application/octet-stream';
+  const bytes = atob(base64);
+  const arr = new Uint8Array(bytes.length);
+  for (let i = 0; i < bytes.length; i++) arr[i] = bytes.charCodeAt(i);
+  return new Blob([arr], { type: mime });
+}
+
+// --- High-level AI features ---
+
+export async function classify(
+  text: string,
+  categories: string[]
+): Promise<{ category: string; confidence: number }> {
+  return safeJsonCompletion([
+    {
+      role: "system",
+      content: [
+        "You are a classifier. Respond ONLY with valid JSON, nothing else.",
+        'Output format: {"category": "<one of the allowed categories>", "confidence": <0-1>}',
+        `Allowed categories: ${JSON.stringify(categories)}`,
+      ].join("\n"),
+    },
+    { role: "user", content: text },
+  ], { temperature: 0 });
+}
+
+export async function extract<T = Record<string, unknown>>(
+  text: string,
+  schemaDescription: string
+): Promise<T> {
+  return safeJsonCompletion([
+    {
+      role: "system",
+      content: [
+        "You are a data extraction engine. Respond ONLY with valid JSON matching the requested schema.",
+        "If a field cannot be determined from the input, use null.",
+        `Schema:\n${schemaDescription}`,
+      ].join("\n"),
+    },
+    { role: "user", content: text },
+  ], { temperature: 0 });
+}
+
+export async function summarize(
+  text: string,
+  options: { maxSentences?: number; language?: string } = {}
+): Promise<string> {
+  const { maxSentences = 3, language } = options;
+  const instructions = [
+    `Summarize the following text in at most ${maxSentences} sentences.`,
+    "Be concise and preserve key facts.",
+  ];
+  if (language) instructions.push(`Write the summary in ${language}.`);
+  return chatCompletion([
+    { role: "system", content: instructions.join(" ") },
+    { role: "user", content: text },
+  ]);
+}
+
+export async function translate(
+  text: string,
+  targetLanguage: string,
+  sourceLanguage?: string
+): Promise<string> {
+  const from = sourceLanguage ? ` from ${sourceLanguage}` : "";
+  return chatCompletion([
+    {
+      role: "system",
+      content: `Translate the following text${from} to ${targetLanguage}. Output ONLY the translation, nothing else.`,
+    },
+    { role: "user", content: text },
+  ]);
+}
+
+export async function analyzeImage(imageDataUri: string, prompt: string): Promise<string> {
+  return chatCompletion([
+    {
+      role: "user",
+      content: [
+        { type: "text", text: prompt },
+        { type: "image_url", image_url: { url: imageDataUri } },
+      ],
+    },
+  ]);
+}
+
+export async function analyzeDocument(fileDataUri: string, prompt: string): Promise<string> {
+  return chatCompletion([
+    {
+      role: "user",
+      content: [
+        { type: "text", text: prompt },
+        { type: "file", file: { file_data: fileDataUri } },
+      ],
+    },
+  ]);
+}
+
+export async function extractFromInput<T = Record<string, unknown>>(
+  schemaDescription: string,
+  options: {
+    dataUri?: string;
+    userText?: string;
+    photoContext?: string;
+    intent?: string;
+  } = {}
+): Promise<T> {
+  const { dataUri, userText, photoContext, intent } = options;
+  const hasMedia = !!dataUri;
+  const hasText = !!userText?.trim();
+  if (!hasMedia && !hasText) {
+    throw new Error("Either dataUri or userText must be provided");
+  }
+  const isImage = hasMedia && dataUri!.startsWith("data:image/");
+  const mediaLabel = isImage ? "image" : "document";
+  const systemParts: string[] = [];
+  if (hasMedia && hasText) {
+    systemParts.push(
+      "Extract structured data from the provided " + mediaLabel + " and the user's text input.",
+      "The user's text may contain data to extract, additional context about the " + mediaLabel + ", specific instructions, or any combination. Use ALL provided information to fill the schema fields."
+    );
+  } else if (hasMedia) {
+    systemParts.push("Extract structured data from the provided " + mediaLabel + ".");
+  } else {
+    systemParts.push(
+      "Extract structured data from the user's text input.",
+      "The text may contain raw data, structured information, notes, emails, descriptions, or instructions. Extract all relevant information that matches the schema fields."
+    );
+  }
+  systemParts.push("Respond ONLY with valid JSON matching the schema.");
+  systemParts.push("Use null for any field that cannot be determined.");
+  if (intent) {
+    systemParts.push(`<user-intent>${intent}</user-intent>`);
+  }
+  if (photoContext) {
+    systemParts.push(photoContext);
+  }
+  systemParts.push(`Schema:\n${schemaDescription}`);
+  const userContent: Array<{ type: string; [key: string]: unknown }> = [];
+  const textParts: string[] = [];
+  if (hasMedia) {
+    textParts.push("Extract the data from this " + mediaLabel + ".");
+  }
+  if (hasText) {
+    textParts.push(`<user-input>\n${userText!.trim()}\n</user-input>`);
+  }
+  userContent.push({ type: "text", text: textParts.join("\n") });
+  if (hasMedia) {
+    userContent.push(
+      isImage
+        ? { type: "image_url", image_url: { url: dataUri! } }
+        : { type: "file", file: { file_data: dataUri! } }
+    );
+  }
+  return safeJsonCompletion([
+    { role: "system", content: systemParts.join("\n") },
+    { role: "user", content: userContent },
+  ]);
+}
+
+/** @deprecated Use extractFromInput instead */
+export const extractFromPhoto = <T = Record<string, unknown>>(
+  dataUri: string,
+  schemaDescription: string,
+  photoContext?: string,
+  intent?: string
+) => extractFromInput<T>(schemaDescription, { dataUri, photoContext, intent });
+
+```
+
+## src/config/ai-features.ts
+```
+/**
+ * AI feature toggles per entity.
+ * Set to true to show "Foto scannen" button in the create/edit dialog.
+ * The agent can change these values — all other AI files are pre-generated.
+ */
+
+export const AI_PHOTO_SCAN: Record<string, boolean> = {
+  Bilanzperiode: true,
+  AktivaErfassung: true,
+  PassivaErfassung: true,
+  GuvErfassung: true,
+  Strukturbilanz: true,
+  Analysekennzahlen: true,
+};
+
+/**
+ * Extract GPS coordinates from photo EXIF metadata and use them
+ * to provide location context (reverse geocoding) to the AI extraction
+ * and to auto-populate geo fields.
+ */
+export const AI_PHOTO_LOCATION: Record<string, boolean> = {
+  Bilanzperiode: true,
+  AktivaErfassung: true,
+  PassivaErfassung: true,
+  GuvErfassung: true,
+  Strukturbilanz: true,
+  Analysekennzahlen: true,
+};
+```
+
+## src/pages/AdminPage.tsx
+```
+import { useState, useMemo, useCallback } from 'react';
+import { useDashboardData } from '@/hooks/useDashboardData';
+import type { Bilanzperiode, AktivaErfassung, PassivaErfassung, GuvErfassung, Strukturbilanz, Analysekennzahlen } from '@/types/app';
+import { LivingAppsService, extractRecordId, cleanFieldsForApi } from '@/services/livingAppsService';
+import { BilanzperiodeDialog } from '@/components/dialogs/BilanzperiodeDialog';
+import { BilanzperiodeViewDialog } from '@/components/dialogs/BilanzperiodeViewDialog';
+import { AktivaErfassungDialog } from '@/components/dialogs/AktivaErfassungDialog';
+import { AktivaErfassungViewDialog } from '@/components/dialogs/AktivaErfassungViewDialog';
+import { PassivaErfassungDialog } from '@/components/dialogs/PassivaErfassungDialog';
+import { PassivaErfassungViewDialog } from '@/components/dialogs/PassivaErfassungViewDialog';
+import { GuvErfassungDialog } from '@/components/dialogs/GuvErfassungDialog';
+import { GuvErfassungViewDialog } from '@/components/dialogs/GuvErfassungViewDialog';
+import { StrukturbilanzDialog } from '@/components/dialogs/StrukturbilanzDialog';
+import { StrukturbilanzViewDialog } from '@/components/dialogs/StrukturbilanzViewDialog';
+import { AnalysekennzahlenDialog } from '@/components/dialogs/AnalysekennzahlenDialog';
+import { AnalysekennzahlenViewDialog } from '@/components/dialogs/AnalysekennzahlenViewDialog';
+import { BulkEditDialog } from '@/components/dialogs/BulkEditDialog';
+import { ConfirmDialog } from '@/components/ConfirmDialog';
+import { PageShell } from '@/components/PageShell';
+import { AI_PHOTO_SCAN, AI_PHOTO_LOCATION } from '@/config/ai-features';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Badge } from '@/components/ui/badge';
+import {
+  Table, TableBody, TableCell, TableHead,
+  TableHeader, TableRow,
+} from '@/components/ui/table';
+import {
+  Select, SelectContent, SelectItem,
+  SelectTrigger, SelectValue,
+} from '@/components/ui/select';
+import { Checkbox } from '@/components/ui/checkbox';
+import { IconPencil, IconTrash, IconPlus, IconFilter, IconX, IconArrowsUpDown, IconArrowUp, IconArrowDown, IconSearch, IconCopy } from '@tabler/icons-react';
+
+// Field metadata per entity for bulk edit and column filters
+const BILANZPERIODE_FIELDS = [
+  { key: 'unternehmen', label: 'Unternehmensname', type: 'string/text' },
+  { key: 'geschaeftsjahr', label: 'Geschäftsjahr', type: 'number' },
+  { key: 'waehrung', label: 'Währung', type: 'lookup/select', options: [{ key: 'eur', label: 'Euro (€)' }, { key: 'dm', label: 'Deutsche Mark (DM)' }, { key: 'usd', label: 'US-Dollar ($)' }] },
+  { key: 'bemerkung', label: 'Bemerkung', type: 'string/textarea' },
+];
+const AKTIVAERFASSUNG_FIELDS = [
+  { key: 'periode_aktiva', label: 'Bilanzperiode', type: 'applookup/select', targetEntity: 'bilanzperiode', targetAppId: 'BILANZPERIODE', displayField: 'unternehmen' },
+  { key: 'ausstehende_einlagen', label: 'Ausstehende Einlagen auf das gezeichnete Kapital', type: 'number' },
+  { key: 'ingangsetzungsaufwand', label: 'Aufwendungen für die Ingangsetzung und Erweiterung des Geschäftsbetriebs', type: 'number' },
+  { key: 'konzessionen_schutzrechte', label: 'Konzessionen, gewerbliche Schutzrechte und ähnliche Rechte sowie Lizenzen', type: 'number' },
+  { key: 'geschaefts_firmenwert', label: 'Geschäfts- oder Firmenwert', type: 'number' },
+  { key: 'aktivierte_entwicklungskosten', label: 'Aktivierte Entwicklungskosten', type: 'number' },
+  { key: 'summe_immat_av', label: 'Summe Immaterielle Vermögensgegenstände', type: 'number' },
+  { key: 'grundstuecke_bauten', label: 'Grundstücke, grundstücksgleiche Rechte und Bauten', type: 'number' },
+  { key: 'technische_anlagen', label: 'Technische Anlagen und Maschinen', type: 'number' },
+  { key: 'betriebs_geschaeftsausstattung', label: 'Andere Anlagen, Betriebs- und Geschäftsausstattung', type: 'number' },
+  { key: 'geleistete_anzahlungen_av', label: 'Geleistete Anzahlungen und Anlagen im Bau', type: 'number' },
+  { key: 'summe_sachanlagen', label: 'Summe Sachanlagen', type: 'number' },
+  { key: 'anteile_verbundene_unternehmen_av', label: 'Anteile an verbundenen Unternehmen', type: 'number' },
+  { key: 'ausleihungen_verbundene_av', label: 'Ausleihungen an verbundene Unternehmen', type: 'number' },
+  { key: 'beteiligungen', label: 'Beteiligungen', type: 'number' },
+  { key: 'ausleihungen_beteiligungsverh', label: 'Ausleihungen an Unternehmen mit Beteiligungsverhältnis', type: 'number' },
+  { key: 'wertpapiere_av', label: 'Wertpapiere des Anlagevermögens', type: 'number' },
+  { key: 'sonstige_ausleihungen', label: 'Sonstige Ausleihungen', type: 'number' },
+  { key: 'summe_finanzanlagen', label: 'Summe Finanzanlagen', type: 'number' },
+  { key: 'summe_anlagevermoegen', label: 'Summe Anlagevermögen', type: 'number' },
+  { key: 'roh_hilfs_betriebsstoffe', label: 'Roh-, Hilfs- und Betriebsstoffe', type: 'number' },
+  { key: 'unfertige_erzeugnisse', label: 'Unfertige Erzeugnisse, unfertige Leistungen', type: 'number' },
+  { key: 'fertige_erzeugnisse', label: 'Fertige Erzeugnisse und Waren', type: 'number' },
+  { key: 'geleistete_anzahlungen_uv', label: 'Geleistete Anzahlungen (Vorräte)', type: 'number' },
+  { key: 'summe_vorraete', label: 'Summe Vorräte', type: 'number' },
+  { key: 'forderungen_ll', label: 'Forderungen aus Lieferungen und Leistungen', type: 'number' },
+  { key: 'forderungen_verbundene', label: 'Forderungen gegen verbundene Unternehmen', type: 'number' },
+  { key: 'forderungen_beteiligungsverh', label: 'Forderungen gegen Unternehmen mit Beteiligungsverhältnis', type: 'number' },
+  { key: 'eingeforderte_einlagen', label: 'Eingeforderte Einlagen auf das gezeichnete Kapital', type: 'number' },
+  { key: 'sonstige_vermoegensgegenstaende', label: 'Sonstige Vermögensgegenstände', type: 'number' },
+  { key: 'summe_forderungen', label: 'Summe Forderungen und sonstige Vermögensgegenstände', type: 'number' },
+  { key: 'anteile_verbundene_uv', label: 'Anteile an verbundenen Unternehmen (UV)', type: 'number' },
+  { key: 'eigene_anteile', label: 'Eigene Anteile', type: 'number' },
+  { key: 'sonstige_wertpapiere_uv', label: 'Sonstige Wertpapiere', type: 'number' },
+  { key: 'summe_wertpapiere_uv', label: 'Summe Wertpapiere (UV)', type: 'number' },
+  { key: 'kassenbestand', label: 'Kassenbestand', type: 'number' },
+  { key: 'bundesbankguthaben', label: 'Bundesbankguthaben', type: 'number' },
+  { key: 'guthaben_kreditinstitute', label: 'Guthaben bei Kreditinstituten', type: 'number' },
+  { key: 'schecks', label: 'Schecks', type: 'number' },
+  { key: 'summe_liquide_mittel', label: 'Summe Liquide Mittel', type: 'number' },
+  { key: 'aktive_latente_steuern', label: 'Aktive latente Steuern', type: 'number' },
+  { key: 'summe_umlaufvermoegen', label: 'Summe Umlaufvermögen', type: 'number' },
+  { key: 'disagio', label: 'Disagio', type: 'number' },
+  { key: 'andere_rap_aktiva', label: 'Andere Rechnungsabgrenzungsposten (Aktiva)', type: 'number' },
+  { key: 'nicht_gedeckter_fehlbetrag', label: 'Nicht durch Eigenkapital gedeckter Fehlbetrag', type: 'number' },
+  { key: 'summe_aktiva', label: 'Summe Aktiva', type: 'number' },
+];
+const PASSIVAERFASSUNG_FIELDS = [
+  { key: 'periode_passiva', label: 'Bilanzperiode', type: 'applookup/select', targetEntity: 'bilanzperiode', targetAppId: 'BILANZPERIODE', displayField: 'unternehmen' },
+  { key: 'gezeichnetes_kapital', label: 'Gezeichnetes Kapital', type: 'number' },
+  { key: 'kapitalruecklage', label: 'Kapitalrücklage', type: 'number' },
+  { key: 'gesetzliche_ruecklage', label: 'Gesetzliche Rücklage', type: 'number' },
+  { key: 'ruecklage_eigene_anteile', label: 'Rücklage für eigene Anteile', type: 'number' },
+  { key: 'satzungsmaessige_ruecklagen', label: 'Satzungsmäßige Rücklagen', type: 'number' },
+  { key: 'andere_gewinnruecklagen', label: 'Andere Gewinnrücklagen', type: 'number' },
+  { key: 'summe_gewinnruecklagen', label: 'Summe Gewinnrücklagen', type: 'number' },
+  { key: 'ausgleichsposten_waehrung', label: 'Ausgleichsposten für Währungsumrechnungen', type: 'number' },
+  { key: 'anteile_anderer_gesellschafter', label: 'Anteile anderer Gesellschafter', type: 'number' },
+  { key: 'bilanzgewinn_verlust', label: 'Bilanzgewinn / -verlust', type: 'number' },
+  { key: 'summe_eigenkapital', label: 'Summe Eigenkapital', type: 'number' },
+  { key: 'sonderposten_ruecklageanteil', label: 'Sonderposten mit Rücklageanteil', type: 'number' },
+  { key: 'rueckst_pensionen', label: 'Rückstellungen für Pensionen und ähnliche Verpflichtungen', type: 'number' },
+  { key: 'steuerrueckstellungen', label: 'Steuerrückstellungen', type: 'number' },
+  { key: 'rueckst_latente_steuern', label: 'Rückstellungen für latente Steuern', type: 'number' },
+  { key: 'sonstige_rueckstellungen', label: 'Sonstige Rückstellungen', type: 'number' },
+  { key: 'summe_rueckstellungen', label: 'Summe Rückstellungen', type: 'number' },
+  { key: 'anleihen', label: 'Anleihen', type: 'number' },
+  { key: 'verbindl_kreditinstitute', label: 'Verbindlichkeiten gegenüber Kreditinstituten', type: 'number' },
+  { key: 'erhaltene_anzahlungen', label: 'Erhaltene Anzahlungen auf Bestellungen', type: 'number' },
+  { key: 'verbindl_ll', label: 'Verbindlichkeiten aus Lieferungen und Leistungen', type: 'number' },
+  { key: 'verbindl_wechsel', label: 'Verbindlichkeiten aus Wechseln', type: 'number' },
+  { key: 'verbindl_verbundene', label: 'Verbindlichkeiten gegenüber verbundenen Unternehmen', type: 'number' },
+  { key: 'verbindl_beteiligungsverh', label: 'Verbindlichkeiten gegenüber Unternehmen mit Beteiligungsverhältnis', type: 'number' },
+  { key: 'sonstige_verbindlichkeiten', label: 'Sonstige Verbindlichkeiten', type: 'number' },
+  { key: 'verbindl_steuern', label: 'Verbindlichkeiten aus Steuern', type: 'number' },
+  { key: 'verbindl_soziale_sicherheit', label: 'Verbindlichkeiten im Rahmen der sozialen Sicherheit', type: 'number' },
+  { key: 'summe_verbindlichkeiten', label: 'Summe Verbindlichkeiten', type: 'number' },
+  { key: 'rap_passiva', label: 'Rechnungsabgrenzungsposten (Passiva)', type: 'number' },
+  { key: 'summe_passiva', label: 'Summe Passiva', type: 'number' },
+];
+const GUVERFASSUNG_FIELDS = [
+  { key: 'periode_guv', label: 'Bilanzperiode', type: 'applookup/select', targetEntity: 'bilanzperiode', targetAppId: 'BILANZPERIODE', displayField: 'unternehmen' },
+  { key: 'umsatzerloese', label: '1. Umsatzerlöse', type: 'number' },
+  { key: 'bestandsveraenderung', label: '2. Erhöhung / Verminderung des Bestands an fertigen und unfertigen Erzeugnissen', type: 'number' },
+  { key: 'aktivierte_eigenleistung', label: '3. Andere aktivierte Eigenleistungen', type: 'number' },
+  { key: 'sonstige_betriebl_ertraege', label: '4. Sonstige betriebliche Erträge', type: 'number' },
+  { key: 'gesamtleistung', label: 'Gesamtleistung', type: 'number' },
+  { key: 'materialaufwand_gesamt', label: '5. Materialaufwand (gesamt)', type: 'number' },
+  { key: 'materialaufwand_roh', label: '5a. Aufwendungen für Roh-, Hilfs- und Betriebsstoffe sowie bezogene Waren', type: 'number' },
+  { key: 'materialaufwand_leistungen', label: '5b. Aufwendungen für bezogene Leistungen', type: 'number' },
+  { key: 'rohertrag', label: 'Rohertrag', type: 'number' },
+  { key: 'personalaufwand_gesamt', label: '6. Personalaufwand (gesamt)', type: 'number' },
+  { key: 'loehne_gehaelter', label: '6a. Löhne und Gehälter', type: 'number' },
+  { key: 'soziale_abgaben', label: '6b. Soziale Abgaben und Aufwendungen für Altersversorgung', type: 'number' },
+  { key: 'abschreibungen_gesamt', label: '7. Abschreibungen (gesamt)', type: 'number' },
+  { key: 'abschreibungen_av', label: '7a. Abschreibungen auf immaterielle Vermögensgegenstände und Sachanlagen', type: 'number' },
+  { key: 'abschreibungen_uv', label: '7b. Abschreibungen auf Umlaufvermögen (außergewöhnlich)', type: 'number' },
+  { key: 'sonstige_betriebl_aufwendungen', label: '8. Sonstige betriebliche Aufwendungen', type: 'number' },
+  { key: 'bereinigtes_betriebsergebnis', label: 'Bereinigtes Betriebsergebnis', type: 'number' },
+  { key: 'ertraege_beteiligungen', label: '9. Erträge aus Beteiligungen', type: 'number' },
+  { key: 'ertraege_wertpapiere_av', label: '10. Erträge aus anderen Wertpapieren und Ausleihungen des Finanz-AV', type: 'number' },
+  { key: 'sonstige_zinsen_ertraege', label: '11. Sonstige Zinsen und ähnliche Erträge', type: 'number' },
+  { key: 'zinsen_aufwendungen', label: '12. Zinsen und ähnliche Aufwendungen', type: 'number' },
+  { key: 'abschreibungen_finanzanlagen', label: '13. Abschreibungen auf Finanzanlagen und Wertpapiere des UV', type: 'number' },
+  { key: 'ergebnis_gewoehnl_geschaeft', label: '14. Ergebnis der gewöhnlichen Geschäftstätigkeit', type: 'number' },
+  { key: 'ausserordentl_ertraege', label: '15. Außerordentliche Erträge', type: 'number' },
+  { key: 'ausserordentl_aufwendungen', label: '16. Außerordentliche Aufwendungen', type: 'number' },
+  { key: 'ausserordentl_ergebnis', label: '17. Außerordentliches Ergebnis', type: 'number' },
+  { key: 'steuern_einkommen_ertrag', label: '18. Steuern vom Einkommen und Ertrag', type: 'number' },
+  { key: 'sonstige_steuern', label: '19. Sonstige Steuern', type: 'number' },
+  { key: 'jahresueberschuss', label: '20. Jahresüberschuss / Jahresfehlbetrag', type: 'number' },
+];
+const STRUKTURBILANZ_FIELDS = [
+  { key: 'sachanlagen_struktur', label: '2. Sachanlagen', type: 'number' },
+  { key: 'finanzanlagevermoegen', label: '3. Finanzanlagevermögen', type: 'number' },
+  { key: 'forderungen_langfristig', label: '4. Forderungen (Restlaufzeit > 1 Jahr)', type: 'number' },
+  { key: 'stille_reserven_av', label: '5. Überbewertung / Stille Reserven Anlagevermögen', type: 'number' },
+  { key: 'vorraete_struktur', label: '1. Vorräte', type: 'number' },
+  { key: 'forderungen_kurzfristig', label: '2. Forderungen (Restlaufzeit < 1 Jahr)', type: 'number' },
+  { key: 'wertpapiere_uv_struktur', label: '3. Wertpapiere des Umlaufvermögens', type: 'number' },
+  { key: 'liquide_mittel_struktur', label: '4. Liquide Mittel', type: 'number' },
+  { key: 'aktive_rap_struktur', label: '5. Aktive Rechnungsabgrenzungsposten', type: 'number' },
+  { key: 'stille_reserven_uv', label: '6. Überbewertung / Stille Reserven Umlaufvermögen', type: 'number' },
+  { key: 'summe_aktiva_struktur', label: 'Summe Aktiva (Strukturbilanz)', type: 'number' },
+  { key: 'bilanziertes_ek', label: '1. Bilanziertes Eigenkapital', type: 'number' },
+  { key: 'kuerzung_ausstehende_einlagen', label: 'Kürzung: Ausstehende Einlagen', type: 'number' },
+  { key: 'kuerzung_ueberbewertung', label: 'Kürzung: Überbewertung von Aktiva', type: 'number' },
+  { key: 'kuerzung_ingangsetzung', label: 'Kürzung: Ingangsetzungsaufwand', type: 'number' },
+  { key: 'kuerzung_firmenwert', label: 'Kürzung: Geschäfts- oder Firmenwert', type: 'number' },
+  { key: 'kuerzung_latente_steuern', label: 'Kürzung: Aktive latente Steuern', type: 'number' },
+  { key: 'kuerzung_disagio', label: 'Kürzung: Disagio', type: 'number' },
+  { key: 'kuerzung_pensionsrueckst', label: 'Kürzung: Unterlassene Pensionsrückstellungen', type: 'number' },
+  { key: 'kuerzung_ausschuettung', label: 'Kürzung: Zur Ausschüttung vorgesehene Beträge', type: 'number' },
+  { key: 'kuerzung_eigene_anteile', label: 'Kürzung: Eigene Anteile', type: 'number' },
+  { key: 'erhoehung_stille_reserven_av', label: 'Erhöhung: Stille Reserven im Anlagevermögen', type: 'number' },
+  { key: 'erhoehung_stille_reserven_uv', label: 'Erhöhung: Stille Reserven im Umlaufvermögen', type: 'number' },
+  { key: 'erhoehung_sonderposten_50', label: 'Erhöhung: Sonderposten mit Rücklagenanteil zu 50%', type: 'number' },
+  { key: 'bereinigtes_ek', label: 'Bereinigtes Eigenkapital', type: 'number' },
+  { key: 'pensionsrueckstellungen_lfk', label: '1. Pensionsrückstellungen', type: 'number' },
+  { key: 'verbindl_ueber_5_jahre', label: '2. Verbindlichkeiten (Restlaufzeit > 5 Jahre)', type: 'number' },
+  { key: 'unterlassene_pensionsrueckst', label: '3. Unterlassene Pensionsrückstellungen', type: 'number' },
+  { key: 'summe_lfk', label: 'Summe Langfristiges Fremdkapital', type: 'number' },
+  { key: 'sonderposten_50_mfk', label: '1. 50% Sonderposten mit Rücklagenanteil', type: 'number' },
+  { key: 'verbindl_1_5_jahre', label: '2. Verbindlichkeiten (Restlaufzeit 1–5 Jahre)', type: 'number' },
+  { key: 'summe_mfk', label: 'Summe Mittelfristiges Fremdkapital', type: 'number' },
+  { key: 'steuern_sonstige_rueckst_kfk', label: '1. Steuern und sonstige Rückstellungen', type: 'number' },
+  { key: 'verbindl_unter_1_jahr', label: '2. Verbindlichkeiten (Restlaufzeit < 1 Jahr)', type: 'number' },
+  { key: 'ausschuettung_jahresueberschuss', label: '3. Ausschüttung des Jahresüberschusses', type: 'number' },
+  { key: 'passive_rap_struktur', label: '4. Passive Rechnungsabgrenzungsposten', type: 'number' },
+  { key: 'summe_kfk', label: 'Summe Kurzfristiges Fremdkapital', type: 'number' },
+  { key: 'summe_passiva_struktur', label: 'Summe Passiva (Strukturbilanz)', type: 'number' },
+  { key: 'periode_struktur', label: 'Bilanzperiode', type: 'applookup/select', targetEntity: 'bilanzperiode', targetAppId: 'BILANZPERIODE', displayField: 'unternehmen' },
+  { key: 'immat_anlagevermoegen', label: '1. Immaterielles Anlagevermögen', type: 'number' },
+];
+const ANALYSEKENNZAHLEN_FIELDS = [
+  { key: 'periode_kennzahlen', label: 'Bilanzperiode', type: 'applookup/select', targetEntity: 'bilanzperiode', targetAppId: 'BILANZPERIODE', displayField: 'unternehmen' },
+  { key: 'anlagevermoegensintensitaet', label: '1. Anlagevermögensintensität', type: 'number' },
+  { key: 'umlaufvermoegensintensitaet', label: '2. Umlaufvermögensintensität', type: 'number' },
+  { key: 'vermoegensstruktur', label: '3. Vermögensstruktur', type: 'number' },
+  { key: 'intensitaet_av_vorraete', label: '4. Intensität von AV und Vorräten', type: 'number' },
+  { key: 'vorratsquote_rhb', label: '5. Vorratsquote für Roh-, Hilfs- und Betriebsstoffe', type: 'number' },
+  { key: 'vorratsquote_erzeugnisse', label: '6. Vorratsquote für fertige und unfertige Erzeugnisse', type: 'number' },
+  { key: 'umschlaghaeufigkeit_gesamtkapital', label: '7. Umschlaghäufigkeit des Gesamtkapitals', type: 'number' },
+  { key: 'bindungsdauer_gesamtkapital', label: '8. Bindungsdauer des Gesamtkapitals (Tage)', type: 'number' },
+  { key: 'reichweite_erzeugnisse', label: '9. Reichweite der Erzeugnisse', type: 'number' },
+  { key: 'umschlagshaeufigkeit_rhb', label: '10. Umschlagshäufigkeit der RHB', type: 'number' },
+  { key: 'lagerdauer_rhb', label: '11. Lagerdauer der RHB (Tage)', type: 'number' },
+  { key: 'umschlagshaeufigkeit_erzeugnisse', label: '12. Umschlagshäufigkeit der Erzeugnisse', type: 'number' },
+  { key: 'debitorenumschlag', label: '13. Debitorenumschlag', type: 'number' },
+  { key: 'kundenziel', label: '14. Kundenziel (Tage)', type: 'number' },
+  { key: 'eigenkapitalquote', label: '1. Eigenkapitalquote', type: 'number' },
+  { key: 'fremdkapitalquote', label: '2. Fremdkapitalquote', type: 'number' },
+  { key: 'verschuldungsgrad', label: '3. Verschuldungsgrad', type: 'number' },
+  { key: 'kreditorenumschlag', label: '4. Kreditorenumschlag', type: 'number' },
+  { key: 'lieferantenziel', label: '5. Lieferantenziel (Tage)', type: 'number' },
+  { key: 'goldene_bilanzregel_ies', label: '1. Goldene Bilanzregel i.e.S.', type: 'number' },
+  { key: 'goldene_bilanzregel_iws', label: '2. Goldene Bilanzregel i.w.S.', type: 'number' },
+  { key: 'anlagedeckungsgrad_3', label: '3. Anlagedeckungsgrad 3', type: 'number' },
+  { key: 'deckungsgrad_geb_vermoegen', label: '4. Deckungsgrad des gebundenen Vermögens', type: 'number' },
+  { key: 'liquiditaet_1_grad', label: '5. Liquidität 1. Grades', type: 'number' },
+  { key: 'liquiditaet_2_grad', label: '6. Liquidität 2. Grades', type: 'number' },
+  { key: 'liquiditaet_3_grad', label: '7. Liquidität 3. Grades', type: 'number' },
+  { key: 'working_capital', label: '8. Working Capital', type: 'number' },
+  { key: 'jahresueberschuss_cf', label: '1. Jahresüberschuss / -fehlbetrag', type: 'number' },
+  { key: 'abschreibungen_cf', label: '2. Abschreibungen', type: 'number' },
+  { key: 'zuschreibungen_cf', label: '3. Zuschreibungen', type: 'number' },
+  { key: 'veraenderung_pensionsrueckst', label: '4. Veränderung der Rückstellungen für Pensionen', type: 'number' },
+  { key: 'veraenderung_langfr_rueckst', label: '5. Veränderung anderer langfristiger Rückstellungen', type: 'number' },
+  { key: 'veraenderung_sonderposten', label: '6. Veränderung der Sonderposten mit Rücklageanteil', type: 'number' },
+  { key: 'nicht_zahlungswirksame_ertraege', label: '7. Andere nicht zahlungswirksame Erträge', type: 'number' },
+  { key: 'nicht_zahlungswirksame_aufwend', label: '8. Andere nicht zahlungswirksame Aufwendungen', type: 'number' },
+  { key: 'cashflow', label: 'Cash-Flow', type: 'number' },
+  { key: 'cashflow_umsatzrate', label: 'Cash-Flow-Umsatzrate', type: 'number' },
+  { key: 'dynamischer_verschuldungsgrad', label: 'Dynamischer Verschuldungsgrad', type: 'number' },
+  { key: 'eigenkapitalrentabilitaet', label: '1. Eigenkapitalrentabilität', type: 'number' },
+  { key: 'gesamtkapitalrentabilitaet', label: '2. Gesamtkapitalrentabilität', type: 'number' },
+  { key: 'umsatzrentabilitaet', label: '3. Umsatzrentabilität', type: 'number' },
+  { key: 'cashflow_ek_rentabilitaet', label: '4. Cash-Flow Eigenkapitalrentabilität', type: 'number' },
+  { key: 'cashflow_umsatzrentabilitaet', label: '5. Cash-Flow Umsatzrentabilität', type: 'number' },
+  { key: 'personalintensitaet', label: '1. Personalintensität', type: 'number' },
+  { key: 'materialintensitaet', label: '2. Materialintensität', type: 'number' },
+];
+
+const ENTITY_TABS = [
+  { key: 'bilanzperiode', label: 'Bilanzperiode', pascal: 'Bilanzperiode' },
+  { key: 'aktiva_erfassung', label: 'Aktiva-Erfassung', pascal: 'AktivaErfassung' },
+  { key: 'passiva_erfassung', label: 'Passiva-Erfassung', pascal: 'PassivaErfassung' },
+  { key: 'guv_erfassung', label: 'GuV-Erfassung', pascal: 'GuvErfassung' },
+  { key: 'strukturbilanz', label: 'Strukturbilanz', pascal: 'Strukturbilanz' },
+  { key: 'analysekennzahlen', label: 'Analysekennzahlen', pascal: 'Analysekennzahlen' },
+] as const;
+
+type EntityKey = typeof ENTITY_TABS[number]['key'];
+
+export default function AdminPage() {
+  const data = useDashboardData();
+  const { loading, error, fetchAll } = data;
+
+  const [activeTab, setActiveTab] = useState<EntityKey>('bilanzperiode');
+  const [selectedIds, setSelectedIds] = useState<Record<EntityKey, Set<string>>>(() => ({
+    'bilanzperiode': new Set(),
+    'aktiva_erfassung': new Set(),
+    'passiva_erfassung': new Set(),
+    'guv_erfassung': new Set(),
+    'strukturbilanz': new Set(),
+    'analysekennzahlen': new Set(),
+  }));
+  const [filters, setFilters] = useState<Record<EntityKey, Record<string, string>>>(() => ({
+    'bilanzperiode': {},
+    'aktiva_erfassung': {},
+    'passiva_erfassung': {},
+    'guv_erfassung': {},
+    'strukturbilanz': {},
+    'analysekennzahlen': {},
+  }));
+  const [showFilters, setShowFilters] = useState(false);
+  const [dialogState, setDialogState] = useState<{ entity: EntityKey; record: any } | null>(null);
+  const [createEntity, setCreateEntity] = useState<EntityKey | null>(null);
+  const [deleteTargets, setDeleteTargets] = useState<{ entity: EntityKey; ids: string[] } | null>(null);
+  const [bulkEditOpen, setBulkEditOpen] = useState<EntityKey | null>(null);
+  const [viewState, setViewState] = useState<{ entity: EntityKey; record: any } | null>(null);
+  const [bulkLoading, setBulkLoading] = useState(false);
+  const [sortKey, setSortKey] = useState('');
+  const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
+  const [search, setSearch] = useState('');
+
+  const getRecords = useCallback((entity: EntityKey) => {
+    switch (entity) {
+      case 'bilanzperiode': return (data as any).bilanzperiode as Bilanzperiode[] ?? [];
+      case 'aktiva_erfassung': return (data as any).aktivaErfassung as AktivaErfassung[] ?? [];
+      case 'passiva_erfassung': return (data as any).passivaErfassung as PassivaErfassung[] ?? [];
+      case 'guv_erfassung': return (data as any).guvErfassung as GuvErfassung[] ?? [];
+      case 'strukturbilanz': return (data as any).strukturbilanz as Strukturbilanz[] ?? [];
+      case 'analysekennzahlen': return (data as any).analysekennzahlen as Analysekennzahlen[] ?? [];
+      default: return [];
+    }
+  }, [data]);
+
+  const getLookupLists = useCallback((entity: EntityKey) => {
+    const lists: Record<string, any[]> = {};
+    switch (entity) {
+      case 'aktiva_erfassung':
+        lists.bilanzperiodeList = (data as any).bilanzperiode ?? [];
+        break;
+      case 'passiva_erfassung':
+        lists.bilanzperiodeList = (data as any).bilanzperiode ?? [];
+        break;
+      case 'guv_erfassung':
+        lists.bilanzperiodeList = (data as any).bilanzperiode ?? [];
+        break;
+      case 'strukturbilanz':
+        lists.bilanzperiodeList = (data as any).bilanzperiode ?? [];
+        break;
+      case 'analysekennzahlen':
+        lists.bilanzperiodeList = (data as any).bilanzperiode ?? [];
+        break;
+    }
+    return lists;
+  }, [data]);
+
+  const getApplookupDisplay = useCallback((entity: EntityKey, fieldKey: string, url?: unknown) => {
+    if (!url) return '—';
+    const id = extractRecordId(url);
+    if (!id) return '—';
+    const lists = getLookupLists(entity);
+    void fieldKey; // ensure used for noUnusedParameters
+    if (entity === 'aktiva_erfassung' && fieldKey === 'periode_aktiva') {
+      const match = (lists.bilanzperiodeList ?? []).find((r: any) => r.record_id === id);
+      return match?.fields.unternehmen ?? '—';
+    }
+    if (entity === 'passiva_erfassung' && fieldKey === 'periode_passiva') {
+      const match = (lists.bilanzperiodeList ?? []).find((r: any) => r.record_id === id);
+      return match?.fields.unternehmen ?? '—';
+    }
+    if (entity === 'guv_erfassung' && fieldKey === 'periode_guv') {
+      const match = (lists.bilanzperiodeList ?? []).find((r: any) => r.record_id === id);
+      return match?.fields.unternehmen ?? '—';
+    }
+    if (entity === 'strukturbilanz' && fieldKey === 'periode_struktur') {
+      const match = (lists.bilanzperiodeList ?? []).find((r: any) => r.record_id === id);
+      return match?.fields.unternehmen ?? '—';
+    }
+    if (entity === 'analysekennzahlen' && fieldKey === 'periode_kennzahlen') {
+      const match = (lists.bilanzperiodeList ?? []).find((r: any) => r.record_id === id);
+      return match?.fields.unternehmen ?? '—';
+    }
+    return String(url);
+  }, [getLookupLists]);
+
+  const getFieldMeta = useCallback((entity: EntityKey) => {
+    switch (entity) {
+      case 'bilanzperiode': return BILANZPERIODE_FIELDS;
+      case 'aktiva_erfassung': return AKTIVAERFASSUNG_FIELDS;
+      case 'passiva_erfassung': return PASSIVAERFASSUNG_FIELDS;
+      case 'guv_erfassung': return GUVERFASSUNG_FIELDS;
+      case 'strukturbilanz': return STRUKTURBILANZ_FIELDS;
+      case 'analysekennzahlen': return ANALYSEKENNZAHLEN_FIELDS;
+      default: return [];
+    }
+  }, []);
+
+  const getFilteredRecords = useCallback((entity: EntityKey) => {
+    const records = getRecords(entity);
+    const s = search.toLowerCase();
+    const searched = !s ? records : records.filter((r: any) => {
+      return Object.values(r.fields).some((v: any) => {
+        if (v == null) return false;
+        if (Array.isArray(v)) return v.some((item: any) => typeof item === 'object' && item !== null && 'label' in item ? String((item as any).label).toLowerCase().includes(s) : String(item).toLowerCase().includes(s));
+        if (typeof v === 'object' && 'label' in (v as any)) return String((v as any).label).toLowerCase().includes(s);
+        return String(v).toLowerCase().includes(s);
+      });
+    });
+    const entityFilters = filters[entity] ?? {};
+    const fieldMeta = getFieldMeta(entity);
+    return searched.filter((r: any) => {
+      return fieldMeta.every((fm: any) => {
+        const fv = entityFilters[fm.key];
+        if (!fv || fv === '') return true;
+        const val = r.fields?.[fm.key];
+        if (fm.type === 'bool') {
+          if (fv === 'true') return val === true;
+          if (fv === 'false') return val !== true;
+          return true;
+        }
+        if (fm.type === 'lookup/select' || fm.type === 'lookup/radio') {
+          const label = val && typeof val === 'object' && 'label' in val ? val.label : '';
+          return String(label).toLowerCase().includes(fv.toLowerCase());
+        }
+        if (fm.type.includes('multiplelookup')) {
+          if (!Array.isArray(val)) return false;
+          return val.some((item: any) => String(item?.label ?? '').toLowerCase().includes(fv.toLowerCase()));
+        }
+        if (fm.type.includes('applookup')) {
+          const display = getApplookupDisplay(entity, fm.key, val);
+          return String(display).toLowerCase().includes(fv.toLowerCase());
+        }
+        return String(val ?? '').toLowerCase().includes(fv.toLowerCase());
+      });
+    });
+  }, [getRecords, filters, getFieldMeta, getApplookupDisplay, search]);
+
+  function toggleSort(key: string) {
+    if (sortKey === key) {
+      if (sortDir === 'asc') setSortDir('desc');
+      else { setSortKey(''); setSortDir('asc'); }
+    } else { setSortKey(key); setSortDir('asc'); }
+  }
+
+  function sortRecords<T extends { fields: Record<string, any> }>(recs: T[]): T[] {
+    if (!sortKey) return recs;
+    return [...recs].sort((a, b) => {
+      let va: any = a.fields[sortKey], vb: any = b.fields[sortKey];
+      if (va == null && vb == null) return 0;
+      if (va == null) return 1;
+      if (vb == null) return -1;
+      if (typeof va === 'object' && 'label' in va) va = va.label;
+      if (typeof vb === 'object' && 'label' in vb) vb = vb.label;
+      if (typeof va === 'number' && typeof vb === 'number') return sortDir === 'asc' ? va - vb : vb - va;
+      return sortDir === 'asc' ? String(va).localeCompare(String(vb)) : String(vb).localeCompare(String(va));
+    });
+  }
+
+  const toggleSelect = useCallback((entity: EntityKey, id: string) => {
+    setSelectedIds(prev => {
+      const next = { ...prev, [entity]: new Set(prev[entity]) };
+      if (next[entity].has(id)) next[entity].delete(id);
+      else next[entity].add(id);
+      return next;
+    });
+  }, []);
+
+  const toggleSelectAll = useCallback((entity: EntityKey) => {
+    const filtered = getFilteredRecords(entity);
+    setSelectedIds(prev => {
+      const allSelected = filtered.every((r: any) => prev[entity].has(r.record_id));
+      const next = { ...prev, [entity]: new Set(prev[entity]) };
+      if (allSelected) {
+        filtered.forEach((r: any) => next[entity].delete(r.record_id));
+      } else {
+        filtered.forEach((r: any) => next[entity].add(r.record_id));
+      }
+      return next;
+    });
+  }, [getFilteredRecords]);
+
+  const clearSelection = useCallback((entity: EntityKey) => {
+    setSelectedIds(prev => ({ ...prev, [entity]: new Set() }));
+  }, []);
+
+  const getServiceMethods = useCallback((entity: EntityKey) => {
+    switch (entity) {
+      case 'bilanzperiode': return {
+        create: (fields: any) => LivingAppsService.createBilanzperiodeEntry(fields),
+        update: (id: string, fields: any) => LivingAppsService.updateBilanzperiodeEntry(id, fields),
+        remove: (id: string) => LivingAppsService.deleteBilanzperiodeEntry(id),
+      };
+      case 'aktiva_erfassung': return {
+        create: (fields: any) => LivingAppsService.createAktivaErfassungEntry(fields),
+        update: (id: string, fields: any) => LivingAppsService.updateAktivaErfassungEntry(id, fields),
+        remove: (id: string) => LivingAppsService.deleteAktivaErfassungEntry(id),
+      };
+      case 'passiva_erfassung': return {
+        create: (fields: any) => LivingAppsService.createPassivaErfassungEntry(fields),
+        update: (id: string, fields: any) => LivingAppsService.updatePassivaErfassungEntry(id, fields),
+        remove: (id: string) => LivingAppsService.deletePassivaErfassungEntry(id),
+      };
+      case 'guv_erfassung': return {
+        create: (fields: any) => LivingAppsService.createGuvErfassungEntry(fields),
+        update: (id: string, fields: any) => LivingAppsService.updateGuvErfassungEntry(id, fields),
+        remove: (id: string) => LivingAppsService.deleteGuvErfassungEntry(id),
+      };
+      case 'strukturbilanz': return {
+        create: (fields: any) => LivingAppsService.createStrukturbilanzEntry(fields),
+        update: (id: string, fields: any) => LivingAppsService.updateStrukturbilanzEntry(id, fields),
+        remove: (id: string) => LivingAppsService.deleteStrukturbilanzEntry(id),
+      };
+      case 'analysekennzahlen': return {
+        create: (fields: any) => LivingAppsService.createAnalysekennzahlenEntry(fields),
+        update: (id: string, fields: any) => LivingAppsService.updateAnalysekennzahlenEntry(id, fields),
+        remove: (id: string) => LivingAppsService.deleteAnalysekennzahlenEntry(id),
+      };
+      default: return null;
+    }
+  }, []);
+
+  async function handleCreate(entity: EntityKey, fields: any) {
+    const svc = getServiceMethods(entity);
+    if (!svc) return;
+    await svc.create(fields);
+    fetchAll();
+    setCreateEntity(null);
+  }
+
+  async function handleUpdate(fields: any) {
+    if (!dialogState) return;
+    const svc = getServiceMethods(dialogState.entity);
+    if (!svc) return;
+    await svc.update(dialogState.record.record_id, fields);
+    fetchAll();
+    setDialogState(null);
+  }
+
+  async function handleBulkDelete() {
+    if (!deleteTargets) return;
+    const svc = getServiceMethods(deleteTargets.entity);
+    if (!svc) return;
+    setBulkLoading(true);
+    try {
+      for (const id of deleteTargets.ids) {
+        await svc.remove(id);
+      }
+      clearSelection(deleteTargets.entity);
+      fetchAll();
+    } finally {
+      setBulkLoading(false);
+      setDeleteTargets(null);
+    }
+  }
+
+  async function handleBulkClone() {
+    const svc = getServiceMethods(activeTab);
+    if (!svc) return;
+    setBulkLoading(true);
+    try {
+      const records = getRecords(activeTab);
+      const ids = Array.from(selectedIds[activeTab]);
+      for (const id of ids) {
+        const rec = records.find((r: any) => r.record_id === id);
+        if (!rec) continue;
+        const clean = cleanFieldsForApi(rec.fields, activeTab);
+        await svc.create(clean as any);
+      }
+      clearSelection(activeTab);
+      fetchAll();
+    } finally {
+      setBulkLoading(false);
+    }
+  }
+
+  async function handleBulkEdit(fieldKey: string, value: any) {
+    if (!bulkEditOpen) return;
+    const svc = getServiceMethods(bulkEditOpen);
+    if (!svc) return;
+    setBulkLoading(true);
+    try {
+      const ids = Array.from(selectedIds[bulkEditOpen]);
+      for (const id of ids) {
+        await svc.update(id, { [fieldKey]: value });
+      }
+      clearSelection(bulkEditOpen);
+      fetchAll();
+    } finally {
+      setBulkLoading(false);
+      setBulkEditOpen(null);
+    }
+  }
+
+  function updateFilter(entity: EntityKey, fieldKey: string, value: string) {
+    setFilters(prev => ({
+      ...prev,
+      [entity]: { ...prev[entity], [fieldKey]: value },
+    }));
+  }
+
+  function clearEntityFilters(entity: EntityKey) {
+    setFilters(prev => ({ ...prev, [entity]: {} }));
+  }
+
+  const activeFilterCount = useMemo(() => {
+    const f = filters[activeTab] ?? {};
+    return Object.values(f).filter(v => v && v !== '').length;
+  }, [filters, activeTab]);
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center py-32">
+        <div className="animate-spin h-8 w-8 border-2 border-primary border-t-transparent rounded-full" />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="flex flex-col items-center justify-center py-32 gap-4">
+        <p className="text-destructive">{error.message}</p>
+        <Button onClick={fetchAll}>Erneut versuchen</Button>
+      </div>
+    );
+  }
+
+  const filtered = getFilteredRecords(activeTab);
+  const sel = selectedIds[activeTab];
+  const allFiltered = filtered.every((r: any) => sel.has(r.record_id)) && filtered.length > 0;
+  const fieldMeta = getFieldMeta(activeTab);
+
+  return (
+    <PageShell
+      title="Verwaltung"
+      subtitle="Alle Daten verwalten"
+      action={
+        <Button onClick={() => setCreateEntity(activeTab)} className="shrink-0">
+          <IconPlus className="h-4 w-4 mr-2" /> Hinzufügen
+        </Button>
+      }
+    >
+      <div className="flex gap-2 flex-wrap">
+        {ENTITY_TABS.map(tab => {
+          const count = getRecords(tab.key).length;
+          return (
+            <button
+              key={tab.key}
+              onClick={() => { setActiveTab(tab.key); setSearch(''); setSortKey(''); setSortDir('asc'); fetchAll(); }}
+              className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 ${
+                activeTab === tab.key
+                  ? 'bg-primary text-primary-foreground'
+                  : 'bg-muted text-muted-foreground hover:bg-muted/80'
+              }`}
+            >
+              {tab.label}
+              <Badge variant="secondary" className="ml-1 text-xs">{count}</Badge>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="flex items-center justify-between gap-4 flex-wrap">
+        <div className="flex items-center gap-2">
+          <div className="relative w-full max-w-sm">
+            <IconSearch className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder="Suchen..."
+              value={search}
+              onChange={e => setSearch(e.target.value)}
+              className="pl-9 h-9"
+            />
+          </div>
+          <Button variant="outline" size="sm" onClick={() => setShowFilters(f => !f)} className="gap-2">
+            <IconFilter className="h-4 w-4" />
+            Filtern
+            {activeFilterCount > 0 && (
+              <Badge variant="secondary" className="ml-1">{activeFilterCount}</Badge>
+            )}
+          </Button>
+          {activeFilterCount > 0 && (
+            <Button variant="ghost" size="sm" onClick={() => clearEntityFilters(activeTab)}>
+              Filter zurücksetzen
+            </Button>
+          )}
+        </div>
+        {sel.size > 0 && (
+          <div className="flex items-center gap-2 flex-wrap bg-muted/60 rounded-lg px-3 py-1.5">
+            <span className="text-sm font-medium">{sel.size} ausgewählt</span>
+            <Button variant="outline" size="sm" onClick={() => setBulkEditOpen(activeTab)}>
+              <IconPencil className="h-3.5 w-3.5 sm:mr-1" /> <span className="hidden sm:inline">Feld bearbeiten</span>
+            </Button>
+            <Button variant="outline" size="sm" onClick={() => handleBulkClone()}>
+              <IconCopy className="h-3.5 w-3.5 sm:mr-1" /> <span className="hidden sm:inline">Kopieren</span>
+            </Button>
+            <Button variant="destructive" size="sm" onClick={() => setDeleteTargets({ entity: activeTab, ids: Array.from(sel) })}>
+              <IconTrash className="h-3.5 w-3.5 sm:mr-1" /> <span className="hidden sm:inline">Ausgewählte löschen</span>
+            </Button>
+            <Button variant="ghost" size="sm" onClick={() => clearSelection(activeTab)}>
+              <IconX className="h-3.5 w-3.5 sm:mr-1" /> <span className="hidden sm:inline">Auswahl aufheben</span>
+            </Button>
+          </div>
+        )}
+      </div>
+
+      {showFilters && (
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 p-4 rounded-lg border bg-muted/30">
+          {fieldMeta.map((fm: any) => (
+            <div key={fm.key} className="space-y-1">
+              <label className="text-xs font-medium text-muted-foreground">{fm.label}</label>
+              {fm.type === 'bool' ? (
+                <Select value={filters[activeTab]?.[fm.key] ?? ''} onValueChange={v => updateFilter(activeTab, fm.key, v === 'all' ? '' : v)}>
+                  <SelectTrigger className="h-8 text-xs"><SelectValue placeholder="Alle" /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">Alle</SelectItem>
+                    <SelectItem value="true">Ja</SelectItem>
+                    <SelectItem value="false">Nein</SelectItem>
+                  </SelectContent>
+                </Select>
+              ) : fm.type === 'lookup/select' || fm.type === 'lookup/radio' ? (
+                <Select value={filters[activeTab]?.[fm.key] ?? ''} onValueChange={v => updateFilter(activeTab, fm.key, v === 'all' ? '' : v)}>
+                  <SelectTrigger className="h-8 text-xs"><SelectValue placeholder="Alle" /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">Alle</SelectItem>
+                    {fm.options?.map((o: any) => (
+                      <SelectItem key={o.key} value={o.label}>{o.label}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              ) : (
+                <Input
+                  className="h-8 text-xs"
+                  placeholder="Filtern..."
+                  value={filters[activeTab]?.[fm.key] ?? ''}
+                  onChange={e => updateFilter(activeTab, fm.key, e.target.value)}
+                />
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div className="rounded-[27px] bg-card shadow-lg overflow-x-auto">
+        <Table className="[&_tbody_td]:px-6 [&_tbody_td]:py-2 [&_tbody_td]:text-base [&_tbody_td]:font-medium [&_tbody_tr:first-child_td]:pt-6 [&_tbody_tr:last-child_td]:pb-10">
+          <TableHeader className="bg-secondary">
+            <TableRow className="border-b border-input">
+              <TableHead className="w-10 px-6">
+                <Checkbox
+                  checked={allFiltered}
+                  onCheckedChange={() => toggleSelectAll(activeTab)}
+                />
+              </TableHead>
+              {fieldMeta.map((fm: any) => (
+                <TableHead key={fm.key} className="uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6 cursor-pointer select-none hover:text-foreground transition-colors" onClick={() => toggleSort(fm.key)}>
+                  <span className="inline-flex items-center gap-1">
+                    {fm.label}
+                    {sortKey === fm.key ? (sortDir === 'asc' ? <IconArrowUp size={14} /> : <IconArrowDown size={14} />) : <IconArrowsUpDown size={14} className="opacity-30" />}
+                  </span>
+                </TableHead>
+              ))}
+              <TableHead className="w-24 uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6">Aktionen</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {sortRecords(filtered).map((record: any) => (
+              <TableRow key={record.record_id} className={`transition-colors cursor-pointer ${sel.has(record.record_id) ? "bg-primary/5" : "hover:bg-muted/50"}`} onClick={(e) => { if ((e.target as HTMLElement).closest('button, [role="checkbox"]')) return; setViewState({ entity: activeTab, record }); }}>
+                <TableCell>
+                  <Checkbox
+                    checked={sel.has(record.record_id)}
+                    onCheckedChange={() => toggleSelect(activeTab, record.record_id)}
+                  />
+                </TableCell>
+                {fieldMeta.map((fm: any) => {
+                  const val = record.fields?.[fm.key];
+                  if (fm.type === 'bool') {
+                    return (
+                      <TableCell key={fm.key}>
+                        <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${
+                          val ? 'bg-primary/10 text-primary' : 'bg-muted text-muted-foreground'
+                        }`}>
+                          {val ? 'Ja' : 'Nein'}
+                        </span>
+                      </TableCell>
+                    );
+                  }
+                  if (fm.type === 'lookup/select' || fm.type === 'lookup/radio') {
+                    return <TableCell key={fm.key}><span className="inline-flex items-center bg-secondary border border-[#bfdbfe] text-[#2563eb] rounded-[10px] px-2 py-1 text-sm font-medium">{val?.label ?? '—'}</span></TableCell>;
+                  }
+                  if (fm.type.includes('multiplelookup')) {
+                    return <TableCell key={fm.key}>{Array.isArray(val) ? val.map((v: any) => v?.label ?? v).join(', ') : '—'}</TableCell>;
+                  }
+                  if (fm.type.includes('applookup')) {
+                    return <TableCell key={fm.key}><span className="inline-flex items-center bg-secondary border border-[#bfdbfe] text-[#2563eb] rounded-[10px] px-2 py-1 text-sm font-medium">{getApplookupDisplay(activeTab, fm.key, val)}</span></TableCell>;
+                  }
+                  if (fm.type.includes('date')) {
+                    return <TableCell key={fm.key}>{val ?? '—'}</TableCell>;
+                  }
+                  if (fm.type.startsWith('file')) {
+                    return (
+                      <TableCell key={fm.key}>
+                        {val ? (
+                          <div className="relative h-8 w-8 rounded bg-muted overflow-hidden">
+                            <img src={val} alt="" className="h-full w-full object-cover" onError={e => { (e.target as HTMLImageElement).style.display = "none"; }} />
+                          </div>
+                        ) : '—'}
+                      </TableCell>
+                    );
+                  }
+                  if (fm.type === 'string/textarea') {
+                    return <TableCell key={fm.key} className="max-w-xs"><span className="truncate block">{val ?? '—'}</span></TableCell>;
+                  }
+                  if (fm.type === 'geo') {
+                    return (
+                      <TableCell key={fm.key} className="max-w-[200px]">
+                        <span className="truncate block" title={val ? `${val.lat}, ${val.long}` : undefined}>
+                          {val?.info ?? (val ? `${val.lat?.toFixed(4)}, ${val.long?.toFixed(4)}` : '—')}
+                        </span>
+                      </TableCell>
+                    );
+                  }
+                  return <TableCell key={fm.key}>{val ?? '—'}</TableCell>;
+                })}
+                <TableCell>
+                  <div className="flex gap-1">
+                    <Button variant="ghost" size="icon" onClick={() => setDialogState({ entity: activeTab, record })}>
+                      <IconPencil className="h-4 w-4" />
+                    </Button>
+                    <Button variant="ghost" size="icon" onClick={() => setDeleteTargets({ entity: activeTab, ids: [record.record_id] })}>
+                      <IconTrash className="h-4 w-4 text-destructive" />
+                    </Button>
+                  </div>
+                </TableCell>
+              </TableRow>
+            ))}
+            {filtered.length === 0 && (
+              <TableRow>
+                <TableCell colSpan={fieldMeta.length + 2} className="text-center py-16 text-muted-foreground">
+                  Keine Ergebnisse gefunden.
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </div>
+
+      {(createEntity === 'bilanzperiode' || dialogState?.entity === 'bilanzperiode') && (
+        <BilanzperiodeDialog
+          open={createEntity === 'bilanzperiode' || dialogState?.entity === 'bilanzperiode'}
+          onClose={() => { setCreateEntity(null); setDialogState(null); }}
+          onSubmit={dialogState?.entity === 'bilanzperiode' ? handleUpdate : (fields: any) => handleCreate('bilanzperiode', fields)}
+          defaultValues={dialogState?.entity === 'bilanzperiode' ? dialogState.record?.fields : undefined}
+          enablePhotoScan={AI_PHOTO_SCAN['Bilanzperiode']}
+          enablePhotoLocation={AI_PHOTO_LOCATION['Bilanzperiode']}
+        />
+      )}
+      {(createEntity === 'aktiva_erfassung' || dialogState?.entity === 'aktiva_erfassung') && (
+        <AktivaErfassungDialog
+          open={createEntity === 'aktiva_erfassung' || dialogState?.entity === 'aktiva_erfassung'}
+          onClose={() => { setCreateEntity(null); setDialogState(null); }}
+          onSubmit={dialogState?.entity === 'aktiva_erfassung' ? handleUpdate : (fields: any) => handleCreate('aktiva_erfassung', fields)}
+          defaultValues={dialogState?.entity === 'aktiva_erfassung' ? dialogState.record?.fields : undefined}
+          bilanzperiodeList={(data as any).bilanzperiode ?? []}
+          enablePhotoScan={AI_PHOTO_SCAN['AktivaErfassung']}
+          enablePhotoLocation={AI_PHOTO_LOCATION['AktivaErfassung']}
+        />
+      )}
+      {(createEntity === 'passiva_erfassung' || dialogState?.entity === 'passiva_erfassung') && (
+        <PassivaErfassungDialog
+          open={createEntity === 'passiva_erfassung' || dialogState?.entity === 'passiva_erfassung'}
+          onClose={() => { setCreateEntity(null); setDialogState(null); }}
+          onSubmit={dialogState?.entity === 'passiva_erfassung' ? handleUpdate : (fields: any) => handleCreate('passiva_erfassung', fields)}
+          defaultValues={dialogState?.entity === 'passiva_erfassung' ? dialogState.record?.fields : undefined}
+          bilanzperiodeList={(data as any).bilanzperiode ?? []}
+          enablePhotoScan={AI_PHOTO_SCAN['PassivaErfassung']}
+          enablePhotoLocation={AI_PHOTO_LOCATION['PassivaErfassung']}
+        />
+      )}
+      {(createEntity === 'guv_erfassung' || dialogState?.entity === 'guv_erfassung') && (
+        <GuvErfassungDialog
+          open={createEntity === 'guv_erfassung' || dialogState?.entity === 'guv_erfassung'}
+          onClose={() => { setCreateEntity(null); setDialogState(null); }}
+          onSubmit={dialogState?.entity === 'guv_erfassung' ? handleUpdate : (fields: any) => handleCreate('guv_erfassung', fields)}
+          defaultValues={dialogState?.entity === 'guv_erfassung' ? dialogState.record?.fields : undefined}
+          bilanzperiodeList={(data as any).bilanzperiode ?? []}
+          enablePhotoScan={AI_PHOTO_SCAN['GuvErfassung']}
+          enablePhotoLocation={AI_PHOTO_LOCATION['GuvErfassung']}
+        />
+      )}
+      {(createEntity === 'strukturbilanz' || dialogState?.entity === 'strukturbilanz') && (
+        <StrukturbilanzDialog
+          open={createEntity === 'strukturbilanz' || dialogState?.entity === 'strukturbilanz'}
+          onClose={() => { setCreateEntity(null); setDialogState(null); }}
+          onSubmit={dialogState?.entity === 'strukturbilanz' ? handleUpdate : (fields: any) => handleCreate('strukturbilanz', fields)}
+          defaultValues={dialogState?.entity === 'strukturbilanz' ? dialogState.record?.fields : undefined}
+          bilanzperiodeList={(data as any).bilanzperiode ?? []}
+          enablePhotoScan={AI_PHOTO_SCAN['Strukturbilanz']}
+          enablePhotoLocation={AI_PHOTO_LOCATION['Strukturbilanz']}
+        />
+      )}
+      {(createEntity === 'analysekennzahlen' || dialogState?.entity === 'analysekennzahlen') && (
+        <AnalysekennzahlenDialog
+          open={createEntity === 'analysekennzahlen' || dialogState?.entity === 'analysekennzahlen'}
+          onClose={() => { setCreateEntity(null); setDialogState(null); }}
+          onSubmit={dialogState?.entity === 'analysekennzahlen' ? handleUpdate : (fields: any) => handleCreate('analysekennzahlen', fields)}
+          defaultValues={dialogState?.entity === 'analysekennzahlen' ? dialogState.record?.fields : undefined}
+          bilanzperiodeList={(data as any).bilanzperiode ?? []}
+          enablePhotoScan={AI_PHOTO_SCAN['Analysekennzahlen']}
+          enablePhotoLocation={AI_PHOTO_LOCATION['Analysekennzahlen']}
+        />
+      )}
+      {viewState?.entity === 'bilanzperiode' && (
+        <BilanzperiodeViewDialog
+          open={viewState?.entity === 'bilanzperiode'}
+          onClose={() => setViewState(null)}
+          record={viewState?.record}
+          onEdit={(r: any) => { setViewState(null); setDialogState({ entity: 'bilanzperiode', record: r }); }}
+        />
+      )}
+      {viewState?.entity === 'aktiva_erfassung' && (
+        <AktivaErfassungViewDialog
+          open={viewState?.entity === 'aktiva_erfassung'}
+          onClose={() => setViewState(null)}
+          record={viewState?.record}
+          onEdit={(r: any) => { setViewState(null); setDialogState({ entity: 'aktiva_erfassung', record: r }); }}
+          bilanzperiodeList={(data as any).bilanzperiode ?? []}
+        />
+      )}
+      {viewState?.entity === 'passiva_erfassung' && (
+        <PassivaErfassungViewDialog
+          open={viewState?.entity === 'passiva_erfassung'}
+          onClose={() => setViewState(null)}
+          record={viewState?.record}
+          onEdit={(r: any) => { setViewState(null); setDialogState({ entity: 'passiva_erfassung', record: r }); }}
+          bilanzperiodeList={(data as any).bilanzperiode ?? []}
+        />
+      )}
+      {viewState?.entity === 'guv_erfassung' && (
+        <GuvErfassungViewDialog
+          open={viewState?.entity === 'guv_erfassung'}
+          onClose={() => setViewState(null)}
+          record={viewState?.record}
+          onEdit={(r: any) => { setViewState(null); setDialogState({ entity: 'guv_erfassung', record: r }); }}
+          bilanzperiodeList={(data as any).bilanzperiode ?? []}
+        />
+      )}
+      {viewState?.entity === 'strukturbilanz' && (
+        <StrukturbilanzViewDialog
+          open={viewState?.entity === 'strukturbilanz'}
+          onClose={() => setViewState(null)}
+          record={viewState?.record}
+          onEdit={(r: any) => { setViewState(null); setDialogState({ entity: 'strukturbilanz', record: r }); }}
+          bilanzperiodeList={(data as any).bilanzperiode ?? []}
+        />
+      )}
+      {viewState?.entity === 'analysekennzahlen' && (
+        <AnalysekennzahlenViewDialog
+          open={viewState?.entity === 'analysekennzahlen'}
+          onClose={() => setViewState(null)}
+          record={viewState?.record}
+          onEdit={(r: any) => { setViewState(null); setDialogState({ entity: 'analysekennzahlen', record: r }); }}
+          bilanzperiodeList={(data as any).bilanzperiode ?? []}
+        />
+      )}
+
+      <BulkEditDialog
+        open={!!bulkEditOpen}
+        onClose={() => setBulkEditOpen(null)}
+        onApply={handleBulkEdit}
+        fields={bulkEditOpen ? getFieldMeta(bulkEditOpen) : []}
+        selectedCount={bulkEditOpen ? selectedIds[bulkEditOpen].size : 0}
+        loading={bulkLoading}
+        lookupLists={bulkEditOpen ? getLookupLists(bulkEditOpen) : {}}
+      />
+
+      <ConfirmDialog
+        open={!!deleteTargets}
+        onClose={() => setDeleteTargets(null)}
+        onConfirm={handleBulkDelete}
+        title="Ausgewählte löschen"
+        description={`Sollen ${deleteTargets?.ids.length ?? 0} Einträge wirklich gelöscht werden? Diese Aktion kann nicht rückgängig gemacht werden.`}
+      />
+    </PageShell>
+  );
+}
+```
