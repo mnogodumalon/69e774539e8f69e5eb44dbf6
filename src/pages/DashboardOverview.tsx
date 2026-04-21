@@ -18,7 +18,7 @@ import {
   IconAlertCircle, IconTool, IconRefresh, IconCheck,
   IconPlus, IconPencil, IconTrash, IconBuilding, IconCalendar,
   IconChevronDown, IconChevronUp, IconTrendingUp, IconTrendingDown,
-  IconScale, IconCash, IconChartBar, IconReportAnalytics,
+  IconScale, IconCash, IconChartBar, IconReportAnalytics, IconChevronRight, IconClipboardList,
 } from '@tabler/icons-react';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
@@ -150,6 +150,19 @@ export default function DashboardOverview() {
 
   return (
     <div className="space-y-6 pb-8">
+      {/* Workflow-Navigation */}
+      <div className="grid grid-cols-1 gap-3">
+        <a href="#/intents/periode-erfassen" className="bg-card border border-border border-l-4 border-l-primary rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow flex items-center gap-4 min-w-0 overflow-hidden">
+          <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+            <IconClipboardList size={20} className="text-primary" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="font-semibold text-foreground truncate">Periode vollständig erfassen</p>
+            <p className="text-sm text-muted-foreground truncate">Schritt-für-Schritt: Aktiva, Passiva, GuV, Strukturbilanz & Kennzahlen</p>
+          </div>
+          <IconChevronRight size={18} className="text-muted-foreground shrink-0" />
+        </a>
+      </div>
       {/* Header: Perioden-Auswahl */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2">

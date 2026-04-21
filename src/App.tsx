@@ -1,10 +1,10 @@
+import { lazy, Suspense } from 'react';
 import { HashRouter, Routes, Route } from 'react-router-dom';
 import { ActionsProvider } from '@/context/ActionsContext';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { ErrorBusProvider } from '@/components/ErrorBus';
 import { Layout } from '@/components/Layout';
 import DashboardOverview from '@/pages/DashboardOverview';
-import { WorkflowPlaceholders } from '@/components/WorkflowPlaceholders';
 import AdminPage from '@/pages/AdminPage';
 import BilanzperiodePage from '@/pages/BilanzperiodePage';
 import AktivaErfassungPage from '@/pages/AktivaErfassungPage';
@@ -19,6 +19,7 @@ import PublicFormGuvErfassung from '@/pages/public/PublicForm_GuvErfassung';
 import PublicFormStrukturbilanz from '@/pages/public/PublicForm_Strukturbilanz';
 import PublicFormAnalysekennzahlen from '@/pages/public/PublicForm_Analysekennzahlen';
 // <custom:imports>
+const PeriodeErfassenPage = lazy(() => import('@/pages/intents/PeriodeErfassenPage'));
 // </custom:imports>
 
 export default function App() {
@@ -35,7 +36,7 @@ export default function App() {
               <Route path="public/69e7742503fdf6b370f134b6" element={<PublicFormStrukturbilanz />} />
               <Route path="public/69e7742781081252bbac205e" element={<PublicFormAnalysekennzahlen />} />
               <Route element={<Layout />}>
-                <Route index element={<><div className="mb-8"><WorkflowPlaceholders /></div><DashboardOverview /></>} />
+                <Route index element={<DashboardOverview />} />
                 <Route path="bilanzperiode" element={<BilanzperiodePage />} />
                 <Route path="aktiva-erfassung" element={<AktivaErfassungPage />} />
                 <Route path="passiva-erfassung" element={<PassivaErfassungPage />} />
@@ -44,6 +45,7 @@ export default function App() {
                 <Route path="analysekennzahlen" element={<AnalysekennzahlenPage />} />
                 <Route path="admin" element={<AdminPage />} />
                 {/* <custom:routes> */}
+                <Route path="intents/periode-erfassen" element={<Suspense fallback={null}><PeriodeErfassenPage /></Suspense>} />
                 {/* </custom:routes> */}
               </Route>
             </Routes>
